@@ -10,8 +10,11 @@ Outputs:
 import geopandas as gpd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.offsetbox import AnnotationBbox, DrawingArea, OffsetImage, TextArea
 import matplotlib.colors
+import PIL
 import numpy as np
+from pathlib import Path
 import pandas as pd
 
 import LTS_OSM
@@ -19,6 +22,8 @@ import LTS_OSM
 CRS = 'EPSG:2805' # Massachusetts Mainland https://spatialreference.org/ref/epsg/2805/
 AREA_CONVERT = 3.861022e-7 # Convert from m^2 to mi^2
 COLOR_SCALE = ['#007191', '#62c8d3', '#f47a00', '#d31f11'] # From https://github.com/BostonCyclistsUnion/LabsWebsiteMap/blob/1caed6ebf02f19a3556ace58faef8e78382d86df/src/Map.jsx#L32
+FOLDER_PLOT = './plots'
+FOLDER_OUT = './out'
 
 def create_labs_colormap():
     colors = COLOR_SCALE
@@ -41,8 +46,7 @@ def create_labs_colormap():
     cmap = LinearSegmentedColormap.from_list(cmap_name, colors, N=n_bin)
     print('Created Labs colormap')
     return cmap
-# CMAP = create_labs_colormap()
-
+CMAP = create_labs_colormap()
 
 # %% Load Data
 def load_lts_data(data='data/GreaterBoston_4_all_lts.csv'):
@@ -254,7 +258,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
     # print(dfRegion)
     # print(dfRegion.columns)
 
-    CMAP = create_labs_colormap()
+    # CMAP = create_labs_colormap()
     dfRegion.plot(
         # cmap=CMAP,
         # column=dfRegion['LTS_grade']/100,
@@ -319,9 +323,33 @@ def plot_region(dfRegion, sumLTS, title, posData):
                       fc="white")
             )
 
+    for i in [1,2,3,4]:
+        filename = Path(FOLDER_PLOT,f'lts_legend_Layer {i}.png')
+        with PIL.Image.open(filename) as arr_img:
+            imagebox = OffsetImage(arr_img, zoom=0.5)
+        imagebox.image.axes = ax
+
+        x = 0.06 + (i-1) * 0.28
+        ab = AnnotationBbox(
+            imagebox, xy=(x, -0.03),
+            # xybox=(120., -80.),
+            xycoords='axes fraction',
+            boxcoords="offset points",
+            pad=0.5,
+            # bboxprops=dict(bc=None)
+            )
+        ax.add_artist(ab)
+
+    # fig.tight_layout()
+
+    plt.savefig(
+        Path(FOLDER_OUT,f'plot_[{title}].png'), 
+        bbox_inches ="tight",
+        )
+
 def grades_to_cmap(df):
     # print('adding colors to df')
-    CMAP = create_labs_colormap()
+    # CMAP = create_labs_colormap()
     
     gradeThresh = [40, 75, 80, 85, 98]
 
@@ -441,6 +469,21 @@ def plot_layout_neighborhood(grades):
 
     return title, posData
 
+def plot_all(regions, regionsStats, regionsGrades):
+    for n in [0,1,2]:
+        dfRegion = regions[n]
+        if n==0: # Cities
+            title, posData = plot_layout_city(regionsGrades[n])
+        elif n==1: # Neighborhoods
+            title, posData = plot_layout_neighborhood(regionsGrades[n])    
+        elif n==2: # Boston Council
+            title, posData = plot_layout_council(regionsGrades[n])
+        # sumLTS = regionsStats[n]
+
+        posData = posData.sort_index()
+
+        plot_region(regions[n], regionsStats[n], title, posData)
+
 def plot_layout_council(grades):
     title = 'Bike Stress by Boston Council District'
 
@@ -465,7 +508,7 @@ def plot_layout_council(grades):
     
     return title, posData
 
-def main():
+def process_data():
     ltsGDF = load_lts_data('data/GreaterBoston_4_all_lts.csv')
     ltsGDF = get_centroid(ltsGDF)
     ltsGDF = get_way_length(ltsGDF)
@@ -494,4 +537,5 @@ def main():
     return regions, regionsStats, regionsGrades
    
 if __name__ == '__main__':
-    main()
+    regions, regionsStats, regionsGrades = process_data()
+    plot_all(regions, regionsStats, regionsGrades)
