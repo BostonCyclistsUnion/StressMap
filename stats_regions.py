@@ -8,10 +8,12 @@ Outputs:
     ** filtered to exclude ways that are not significant for traveling across town
 '''
 import geopandas as gpd
+import matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.offsetbox import AnnotationBbox, DrawingArea, OffsetImage, TextArea
 import matplotlib.colors
+import matplotlib.colorizer as colorizer
 import PIL
 import numpy as np
 from pathlib import Path
@@ -22,7 +24,7 @@ import LTS_OSM
 CRS = 'EPSG:2805' # Massachusetts Mainland https://spatialreference.org/ref/epsg/2805/
 AREA_CONVERT = 3.861022e-7 # Convert from m^2 to mi^2
 COLOR_SCALE = ['#007191', '#62c8d3', '#f47a00', '#d31f11'] # From https://github.com/BostonCyclistsUnion/LabsWebsiteMap/blob/1caed6ebf02f19a3556ace58faef8e78382d86df/src/Map.jsx#L32
-FOLDER_PLOT = './plots'
+FOLDER_IMG = './img'
 FOLDER_OUT = './out'
 
 def create_labs_colormap():
@@ -190,7 +192,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
     sumLTS.fillna(0, inplace=True)
     if outFilter:
         sumLTS = sumLTS[sumLTS.iloc[:,0].isin(outFilter)]
-    sumLTS.to_csv(f'{outCSV}.csv')
+    sumLTS.to_csv(Path(FOLDER_OUT, f'{outCSV}.csv'))
     print(f'\tSaved {outCSV}.csv')
 
     highwayFilter = [
@@ -205,7 +207,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
     print('\t\tnon 0.0')
     sumLTS = sumLTS[sumLTS['LTS']!='0.0']
     sumLTS = ensure_four_lts(sumLTS)
-    sumLTS.to_csv(f'{outCSV}_filtered.csv')
+    sumLTS.to_csv(Path(FOLDER_OUT,f'{outCSV}_filtered.csv'))
     print(f'\tSaved {outCSV}_filtered.csv, removing `highway`= {highwayFilter}')
 
     # Calculate an overall stress grade
@@ -226,7 +228,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
         ltsGrade = int(np.floor(np.sum(ltsPercent * ltsWeights) * 100))
         ltsGrades.append([rL[col1], ltsGrade])
     ltsGrades = pd.DataFrame(ltsGrades, columns=['name', 'LTS_grade']).set_index('name')
-    ltsGrades.to_csv(f'{outCSV}_grades.csv')
+    ltsGrades.to_csv(Path(f'{outCSV}_grades.csv'))
     print(f'\tSaved {outCSV}_grades.csv')
 
     return sumLTS, ltsGrades
@@ -241,7 +243,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
     posData = posData.sort_index()
     
     nanrows = posData.loc[posData['x_axes'].isna()]
-    nanrows.to_csv(f'unplotted_{sumLTS.columns[0]}.csv')
+    nanrows.to_csv(Path(FOLDER_OUT,f'unplotted_{sumLTS.columns[0]}.csv'))
     posData.dropna(subset=['x_axes','y_axes'], inplace=True)
     print(f'Unable to plot due to lack of position info: {nanrows.index.to_list()}')
 
@@ -271,7 +273,26 @@ def plot_region(dfRegion, sumLTS, title, posData):
         # legend_kwds={"orientation": "horizontal"},
         )
     ax.axis(False)
-    ax.set_title(title)
+    ax.set_title(
+        title,
+        fontdict={
+            'size': 16,
+            'weight': 'bold'
+        }
+        )
+
+    cr = colorizer.Colorizer(
+        # norm=norm,
+        cmap=CMAP)
+    fig.colorbar(
+        colorizer.ColorizingArtist(cr), 
+        ax=ax,
+        location='bottom',
+        pad=0.0,
+        shrink=1.1,
+        aspect=30,
+        format=matplotlib.ticker.PercentFormatter(xmax=1,symbol=None),
+        )
 
     bbox = ax.get_position()  
     transData = ax.transData + fig.transFigure.inverted()
@@ -311,8 +332,18 @@ def plot_region(dfRegion, sumLTS, title, posData):
             # labels=sumLTS[sumLTS['District']==region['District']]['LTS'],
             startangle=90, colors=COLOR_SCALE
             )
-        pie_ax.set_title(f'{posRegion.name}', y=1.0, pad=-4, fontdict={'size': 7})
-        # FIXME: add subtitle conditionally to plot
+
+        if 'pie_subtitle' in posRegion.index.to_list():
+            pieTitle = f'{posRegion.name}\n{region[posRegion.pie_subtitle].values[0]}'
+        else:
+            pieTitle = posRegion.name
+        pie_ax.set_title(
+            pieTitle, 
+            y=1.0, pad=-3, 
+            fontdict={'size': 7},
+            backgroundcolor=(1,1,1,0.8),
+            zorder=0
+            )
 
         pie_ax.annotate(
             posRegion['LTS_grade'],
@@ -323,36 +354,67 @@ def plot_region(dfRegion, sumLTS, title, posData):
                       fc="white")
             )
 
+    # Add LTS icons/descriptions
     for i in [1,2,3,4]:
-        filename = Path(FOLDER_PLOT,f'lts_legend_Layer {i}.png')
+        filename = Path(FOLDER_IMG,f'lts_legend_Layer {i}.png')
         with PIL.Image.open(filename) as arr_img:
             imagebox = OffsetImage(arr_img, zoom=0.5)
         imagebox.image.axes = ax
 
-        x = 0.06 + (i-1) * 0.28
+        x = 0.075 + (4-i) * 0.28
         ab = AnnotationBbox(
-            imagebox, xy=(x, -0.03),
+            imagebox, xy=(x, -0.2),
             # xybox=(120., -80.),
             xycoords='axes fraction',
             boxcoords="offset points",
             pad=0.5,
-            # bboxprops=dict(bc=None)
+            bboxprops=dict(alpha=0.0)
             )
         ax.add_artist(ab)
+
+    # Add BCU Labs logo/info
+    filename = Path(FOLDER_IMG,'labs_logo.png')
+    with PIL.Image.open(filename) as arr_img:
+        imagebox = OffsetImage(arr_img, zoom=0.03)
+    imagebox.image.axes = ax
+    xyLogo = (0, 1)
+    ab = AnnotationBbox(
+        imagebox, xy=xyLogo,
+        xycoords='axes fraction',
+        boxcoords="offset points",
+        pad=0.5,
+        bboxprops=dict(alpha=0.0)
+        )
+    ax.add_artist(ab)
+    ax.annotate(
+        'BCU Labs',
+        xytext=(0.0, -40.0), textcoords='offset points',
+        xy=xyLogo, xycoords='axes fraction',
+        va='center', ha='center',
+        color=(11/255,55/255,126/255),
+        weight='bold',
+        )
+        
+    ax.annotate(
+        'Labs.BostonCyclistsUnion.org',
+        xytext=(0.0, 0.0), textcoords='offset points',
+        xy=(0.5, 0), xycoords='axes fraction',
+        va='bottom', ha='center',
+        color=(11/255,55/255,126/255,0.5)
+        )
 
     # fig.tight_layout()
 
     plt.savefig(
         Path(FOLDER_OUT,f'plot_[{title}].png'), 
         bbox_inches ="tight",
+        dpi=300,
         )
 
 def grades_to_cmap(df):
     # print('adding colors to df')
     # CMAP = create_labs_colormap()
     
-    gradeThresh = [40, 75, 80, 85, 98]
-
     # df['color'] = CMAP(df['LTS_grade']/100)
     cmapArray = CMAP(df['LTS_grade']/100)
     df['color'] = [tuple(row) for row in cmapArray]
@@ -395,16 +457,32 @@ def pie_pos(x, y, style='all', width=0.14, height=0.15):
     # print(f'{hSlots}, {width:.3f}, {xCoord:0.3f} | {vSlots}, {height:.3f}, {yCoord:0.3f}')
     return xCoord, yCoord
 
+def plot_all(regions, regionsStats, regionsGrades):
+    for n in [0,1,2]:
+        dfRegion = regions[n]
+        if n==0: # Cities
+            title, posData = plot_layout_city(regionsGrades[n])
+        elif n==1: # Neighborhoods
+            title, posData = plot_layout_neighborhood(regionsGrades[n])    
+        elif n==2: # Boston Council
+            title, posData = plot_layout_council(regionsGrades[n])
+        # sumLTS = regionsStats[n]
+
+        posData = posData.sort_index()
+
+        plot_region(regions[n], regionsStats[n], title, posData)
+
 def plot_layout_city(grades):
     title = 'Bike Stess by City'
     style = 'all'
+    height=0.2
 
     posData = pd.DataFrame(
         [
-            ['Somerville',  *pie_pos(-0.5,2), None],
-            ['Boston',      *pie_pos(-0.5,4), None],
-            ['Cambridge',   *pie_pos(-0.5,3), None],
-            ['Brookline',   *pie_pos(-0.5,1), None],
+            ['Somerville',  *pie_pos(4,0, height=height), None],
+            ['Boston',      *pie_pos(2,0, height=height), None],
+            ['Cambridge',   *pie_pos(3,0, height=height), None],
+            ['Brookline',   *pie_pos(5,0, height=height), None],
         ], columns=['pie_title', 'x_axes', 'y_axes', 'pie_annotation']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
@@ -469,38 +547,25 @@ def plot_layout_neighborhood(grades):
 
     return title, posData
 
-def plot_all(regions, regionsStats, regionsGrades):
-    for n in [0,1,2]:
-        dfRegion = regions[n]
-        if n==0: # Cities
-            title, posData = plot_layout_city(regionsGrades[n])
-        elif n==1: # Neighborhoods
-            title, posData = plot_layout_neighborhood(regionsGrades[n])    
-        elif n==2: # Boston Council
-            title, posData = plot_layout_council(regionsGrades[n])
-        # sumLTS = regionsStats[n]
-
-        posData = posData.sort_index()
-
-        plot_region(regions[n], regionsStats[n], title, posData)
-
 def plot_layout_council(grades):
     title = 'Bike Stress by Boston Council District'
 
-    posLimitY = [0, 1.0]
-    posSideX = [0.0, 0.9]
-    sideCount = [4, 4]
+    height = 0.25
+    width = 0.13
+    offX = -1.0
+    offY = 0.0
+    style = 'right'
     posData = pd.DataFrame(
         [
-            ['District 1', '\nname', posSideX[1], 4*(posLimitY[1]-posLimitY[0])/sideCount[1] + posLimitY[0], 'D1'],
-            ['District 2', '\nname', posSideX[1], 2*(posLimitY[1]-posLimitY[0])/sideCount[1] + posLimitY[0], 'D2'],
-            ['District 3', '\nname', posSideX[1], 3*(posLimitY[1]-posLimitY[0])/sideCount[1] + posLimitY[0], 'D3'],
-            ['District 4', '\nname', posSideX[1], 1*(posLimitY[1]-posLimitY[0])/sideCount[1] + posLimitY[0], 'D4'],
-            ['District 5', '\nname', 0.4,         0.15*(posLimitY[1]-posLimitY[0]),                          'D5'],
-            ['District 6', '\nname', posSideX[0], 1*(posLimitY[1]-posLimitY[0])/sideCount[0] + posLimitY[0], 'D6'],
-            ['District 7', '\nname', posSideX[0], 2*(posLimitY[1]-posLimitY[0])/sideCount[0] + posLimitY[0], 'D7'],
-            ['District 8', '\nname', posSideX[0], 4*(posLimitY[1]-posLimitY[0])/sideCount[0] + posLimitY[0], 'D8'],
-            ['District 9', '\nname', posSideX[0], 3*(posLimitY[1]-posLimitY[0])/sideCount[0] + posLimitY[0], 'D9'],
+            ['District 1', 'Councilor', *pie_pos(-1+offX,2+offY, style=style, height=height, width=width), '1'],
+            ['District 2', 'Councilor', *pie_pos(-0+offX,2+offY, style=style, height=height, width=width), '2'],
+            ['District 3', 'Councilor', *pie_pos(-2+offX,1+offY, style=style, height=height, width=width), '3'],
+            ['District 4', 'Councilor', *pie_pos(-1+offX,1+offY, style=style, height=height, width=width), '4'],
+            ['District 5', 'Councilor', *pie_pos(-0+offX,1+offY, style=style, height=height, width=width), '5'],
+            ['District 6', 'Councilor', *pie_pos(-3+offX,0+offY, style=style, height=height, width=width), '6'],
+            ['District 7', 'Councilor', *pie_pos(-2+offX,0+offY, style=style, height=height, width=width), '7'],
+            ['District 8', 'Councilor', *pie_pos(-1+offX,0+offY, style=style, height=height, width=width), '8'],
+            ['District 9', 'Councilor', *pie_pos(-0+offX,0+offY, style=style, height=height, width=width), '9'],
         ], columns=['pie_title', 'pie_subtitle', 'x_axes', 'y_axes', 'pie_annotation']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
