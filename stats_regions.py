@@ -7,17 +7,19 @@ Outputs:
     ** raw values
     ** filtered to exclude ways that are not significant for traveling across town
 '''
+from pathlib import Path
+from datetime import datetime
+
 import geopandas as gpd
 import matplotlib
+import matplotlib.colors
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import PIL
+from matplotlib import colorizer
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.offsetbox import AnnotationBbox, DrawingArea, OffsetImage, TextArea
-import matplotlib.colors
-import matplotlib.colorizer as colorizer
-import PIL
-import numpy as np
-from pathlib import Path
-import pandas as pd
 
 import LTS_OSM
 
@@ -60,8 +62,13 @@ def load_lts_data(data='data/GreaterBoston_4_all_lts.csv'):
     # Reduce bi-directional line pairs
     gdf.drop_duplicates(subset=['osmid', 'geometry_centroid'], inplace=True)
 
+    # Get modification time of file
+    # ti_m = os.path.getmtime(path)
+    mdate = datetime.fromtimestamp(Path(data).stat().st_mtime)
+    print(f'\tfile modified at {mdate.strftime("%Y-%m-%d")}')
+
     print(f'\t...{data} loaded and cleaned')
-    return gdf
+    return gdf, mdate
 
 def load_region(regionName, local=False):
     if local:
@@ -184,7 +191,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
     outCSV: base filename for csv to save
     outFilter: [list] of indecies to limit saved output of. Use to eliminate cities outside of analaysis area due to ways crossing borders
     '''
-    print(f'\t...Calculating summary statistics')
+    print('\t...Calculating summary statistics')
     sumFwd = gdf.groupby(cols + ['LTS_fwd', 'highway'])['length'].sum().rename_axis(cols + ['LTS', 'highway'])
     sumRev = gdf.groupby(cols + ['LTS_rev', 'highway'])['length'].sum().rename_axis(cols + ['LTS', 'highway'])
     sumLTS = sumFwd + sumRev
@@ -233,7 +240,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
 
     return sumLTS, ltsGrades
 
-def plot_region(dfRegion, sumLTS, title, posData):
+def plot_region(dfRegion, sumLTS, title, posData, mdate):
     fig, ax = plt.subplots(
         1,1, 
         figsize=(9,9),
@@ -257,8 +264,9 @@ def plot_region(dfRegion, sumLTS, title, posData):
         left_on='name', 
         right_index=True)
 
-    # print(dfRegion)
-    # print(dfRegion.columns)
+    maRiver = MA_RIVER.overlay(dfRegion, how='intersection') # Only rivers in analysis area
+    dfRegion = dfRegion.overlay(MA_LAND, how='intersection') # Remove oceans
+    dfRegion = dfRegion.overlay(MA_RIVER, how='difference') # Remove rivers
 
     # CMAP = create_labs_colormap()
     dfRegion.plot(
@@ -272,6 +280,11 @@ def plot_region(dfRegion, sumLTS, title, posData):
         # legend=True,
         # legend_kwds={"orientation": "horizontal"},
         )
+    maRiver.plot(
+        color='gray', 
+        ax=ax
+        )
+
     ax.axis(False)
     ax.set_title(
         title,
@@ -294,8 +307,8 @@ def plot_region(dfRegion, sumLTS, title, posData):
         format=matplotlib.ticker.PercentFormatter(xmax=1,symbol=None),
         )
 
-    bbox = ax.get_position()  
-    transData = ax.transData + fig.transFigure.inverted()
+    # bbox = ax.get_position()  
+    # transData = ax.transData + fig.transFigure.inverted()
 
     posData[['x_fig', 'y_fig']] = (ax.transAxes + fig.transFigure.inverted()).transform(posData[['x_axes','y_axes']])
 
@@ -309,7 +322,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
         # print(f'{r} | {posRegion.name} | {region['name']}')        
         coords = region[['region_centroid_x', 'region_centroid_y']].values.flatten().tolist()
         # print(f'coords: {coords}')
-        x_fig, y_fig = transData.transform(coords)
+        # x_fig, y_fig = transData.transform(coords)
 
         # print(f'Drawing annotation for [{r}]')
         ax.annotate(
@@ -350,8 +363,10 @@ def plot_region(dfRegion, sumLTS, title, posData):
             xytext=(0.0, 0.0), textcoords='offset points',
             xy=(0.5, 0.5), xycoords='axes fraction',
             va='center', ha='center',
-            bbox=dict(boxstyle="circle,pad=0.3",
-                      fc="white")
+            bbox={
+                'boxstyle': "circle,pad=0.3",
+                'fc': "white"
+                }
             )
 
     # Add LTS icons/descriptions
@@ -368,7 +383,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
             xycoords='axes fraction',
             boxcoords="offset points",
             pad=0.5,
-            bboxprops=dict(alpha=0.0)
+            bboxprops={'alpha': 0.0}
             )
         ax.add_artist(ab)
 
@@ -383,7 +398,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
         xycoords='axes fraction',
         boxcoords="offset points",
         pad=0.5,
-        bboxprops=dict(alpha=0.0)
+        bboxprops={'alpha': 0.0}
         )
     ax.add_artist(ab)
     ax.annotate(
@@ -396,7 +411,7 @@ def plot_region(dfRegion, sumLTS, title, posData):
         )
         
     ax.annotate(
-        'Labs.BostonCyclistsUnion.org',
+        f'Labs.BostonCyclistsUnion.org    -    Data as of {mdate.strftime("%Y-%m-%d")} from OpenStreetMap',
         xytext=(0.0, 0.0), textcoords='offset points',
         xy=(0.5, 0), xycoords='axes fraction',
         va='bottom', ha='center',
@@ -457,9 +472,9 @@ def pie_pos(x, y, style='all', width=0.14, height=0.15):
     # print(f'{hSlots}, {width:.3f}, {xCoord:0.3f} | {vSlots}, {height:.3f}, {yCoord:0.3f}')
     return xCoord, yCoord
 
-def plot_all(regions, regionsStats, regionsGrades):
+def plot_all(regions, regionsStats, regionsGrades, mdate):
     for n in [0,1,2]:
-        dfRegion = regions[n]
+        # dfRegion = regions[n]
         if n==0: # Cities
             title, posData = plot_layout_city(regionsGrades[n])
         elif n==1: # Neighborhoods
@@ -470,19 +485,19 @@ def plot_all(regions, regionsStats, regionsGrades):
 
         posData = posData.sort_index()
 
-        plot_region(regions[n], regionsStats[n], title, posData)
+        plot_region(regions[n], regionsStats[n], title, posData, mdate)
 
 def plot_layout_city(grades):
     title = 'Bike Stess by City'
     style = 'all'
-    height=0.2
+    height = 0.2
 
     posData = pd.DataFrame(
         [
-            ['Somerville',  *pie_pos(4,0, height=height), None],
-            ['Boston',      *pie_pos(2,0, height=height), None],
-            ['Cambridge',   *pie_pos(3,0, height=height), None],
-            ['Brookline',   *pie_pos(5,0, height=height), None],
+            ['Somerville',  *pie_pos(5, 0, style=style, height=height), None],
+            ['Boston',      *pie_pos(3, 0, style=style, height=height), None],
+            ['Cambridge',   *pie_pos(4, 0, style=style, height=height), None],
+            ['Brookline',   *pie_pos(6, 0, style=style, height=height), None],
         ], columns=['pie_title', 'x_axes', 'y_axes', 'pie_annotation']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
@@ -496,37 +511,38 @@ def plot_layout_neighborhood(grades):
     bos = 'right'
     height = 0.12
     width = 0.14
+    off = 0.5
 
     # print(grades)
     posData = pd.DataFrame(
         [
-            ['Allston',         *pie_pos(0,7, style=bos, height=height, width=width), None],
-            ['Back Bay',        *pie_pos(1,7, style=bos, height=height, width=width), None],
-            ['Bay Village',     *pie_pos(2,7, style=bos, height=height, width=width), None],
-            ['Beacon Hill',     *pie_pos(3,7, style=bos, height=height, width=width), None],
-            ['Brighton',        *pie_pos(0,6, style=bos, height=height, width=width), None],
-            ['Charlestown',     *pie_pos(1,6, style=bos, height=height, width=width), None],
-            ['Chinatown',       *pie_pos(2,6, style=bos, height=height, width=width), None],
-            ['Dorchester',      *pie_pos(3,6, style=bos, height=height, width=width), None],
-            ['Downtown',        *pie_pos(0,5, style=bos, height=height, width=width), None],
-            ['East Boston',     *pie_pos(1,5, style=bos, height=height, width=width), None],
-            ['Fenway-Kenmore',  *pie_pos(2,5, style=bos, height=height, width=width), None],
-            ['Harbor Islands',  *pie_pos(3,5, style=bos, height=height, width=width), None],
-            ['Hyde Park',       *pie_pos(0,4, style=bos, height=height, width=width), None],
-            ['Jamaica Plain',   *pie_pos(1,4, style=bos, height=height, width=width), None],
-            ['Leather District',*pie_pos(2,4, style=bos, height=height, width=width), None],
-            ['Longwood',        *pie_pos(3,4, style=bos, height=height, width=width), None],
-            ['Mattapan',        *pie_pos(0,3, style=bos, height=height, width=width), None],
-            ['Mission Hill',    *pie_pos(1,3, style=bos, height=height, width=width), None],
-            ['North End',       *pie_pos(2,3, style=bos, height=height, width=width), None],
-            ['Riverside',       *pie_pos(3,3, style=bos, height=height, width=width), None],
-            ['Roslindale',      *pie_pos(0,2, style=bos, height=height, width=width), None],
-            ['Roxbury',         *pie_pos(1,2, style=bos, height=height, width=width), None],
-            ['Seaport',         *pie_pos(2,2, style=bos, height=height, width=width), None],
-            ['South Boston',    *pie_pos(3,2, style=bos, height=height, width=width), None],
-            ['South End',       *pie_pos(0,1, style=bos, height=height, width=width), None],
-            ['West End',        *pie_pos(1,1, style=bos, height=height, width=width), None],
-            ['West Roxbury',    *pie_pos(2,1, style=bos, height=height, width=width), None],
+            ['Allston',         *pie_pos(0-off,7, style=bos, height=height, width=width), None],
+            ['Back Bay',        *pie_pos(1-off,7, style=bos, height=height, width=width), None],
+            ['Bay Village',     *pie_pos(2-off,7, style=bos, height=height, width=width), None],
+            ['Beacon Hill',     *pie_pos(3-off,7, style=bos, height=height, width=width), None],
+            ['Brighton',        *pie_pos(0-off,6, style=bos, height=height, width=width), None],
+            ['Charlestown',     *pie_pos(1-off,6, style=bos, height=height, width=width), None],
+            ['Chinatown',       *pie_pos(2-off,6, style=bos, height=height, width=width), None],
+            ['Dorchester',      *pie_pos(3-off,6, style=bos, height=height, width=width), None],
+            ['Downtown',        *pie_pos(0-off,5, style=bos, height=height, width=width), None],
+            ['East Boston',     *pie_pos(1-off,5, style=bos, height=height, width=width), None],
+            ['Fenway-Kenmore',  *pie_pos(2-off,5, style=bos, height=height, width=width), None],
+            ['Harbor Islands',  *pie_pos(3-off,5, style=bos, height=height, width=width), None],
+            ['Hyde Park',       *pie_pos(0-off,4, style=bos, height=height, width=width), None],
+            ['Jamaica Plain',   *pie_pos(1-off,4, style=bos, height=height, width=width), None],
+            ['Leather District',*pie_pos(2-off,4, style=bos, height=height, width=width), None],
+            ['Longwood',        *pie_pos(3-off,4, style=bos, height=height, width=width), None],
+            ['Mattapan',        *pie_pos(0-off,3, style=bos, height=height, width=width), None],
+            ['Mission Hill',    *pie_pos(1-off,3, style=bos, height=height, width=width), None],
+            ['North End',       *pie_pos(2-off,3, style=bos, height=height, width=width), None],
+            ['Riverside',       *pie_pos(3-off,3, style=bos, height=height, width=width), None],
+            ['Roslindale',      *pie_pos(0-off,2, style=bos, height=height, width=width), None],
+            ['Roxbury',         *pie_pos(1-off,2, style=bos, height=height, width=width), None],
+            ['Seaport',         *pie_pos(2-off,2, style=bos, height=height, width=width), None],
+            ['South Boston',    *pie_pos(3-off,2, style=bos, height=height, width=width), None],
+            ['South End',       *pie_pos(0-off,1, style=bos, height=height, width=width), None],
+            ['West End',        *pie_pos(1-off,1, style=bos, height=height, width=width), None],
+            ['West Roxbury',    *pie_pos(2-off,1, style=bos, height=height, width=width), None],
             
             ['Baldwin',             *pie_pos(0,6, style=cam, height=height, width=width), None],
             ['Cambridge Highlands', *pie_pos(1,6, style=cam, height=height, width=width), None],
@@ -574,7 +590,7 @@ def plot_layout_council(grades):
     return title, posData
 
 def process_data():
-    ltsGDF = load_lts_data('data/GreaterBoston_4_all_lts.csv')
+    ltsGDF, mdate = load_lts_data('data/GreaterBoston_4_all_lts.csv')
     ltsGDF = get_centroid(ltsGDF)
     ltsGDF = get_way_length(ltsGDF)
 
@@ -599,8 +615,13 @@ def process_data():
         regionsStats.append(regionStats)
         regionsGrades.append(ltsGrades)
 
-    return regions, regionsStats, regionsGrades
+    return regions, regionsStats, regionsGrades, mdate
+
+MA_LAND = load_region('mass_landonly', True)
+MA_LAND = MA_LAND.drop(columns=MA_LAND.columns[:-1])
+MA_RIVER = load_region('mass_rivers', True)
+MA_RIVER = MA_RIVER.drop(columns=MA_RIVER.columns[:-1])
    
 if __name__ == '__main__':
-    regions, regionsStats, regionsGrades = process_data()
-    plot_all(regions, regionsStats, regionsGrades)
+    regions, regionsStats, regionsGrades, mdate = process_data()
+    plot_all(regions, regionsStats, regionsGrades, mdate)
