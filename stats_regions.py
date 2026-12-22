@@ -304,6 +304,7 @@ def plot_region(dfRegion, sumLTS, layout, posData, mdate):
         colorizer.ColorizingArtist(cr), 
         ax=ax,
         location='bottom',
+        label='Bike Comfort Grade',
         pad=0.0,
         shrink=1.1,
         aspect=30,
