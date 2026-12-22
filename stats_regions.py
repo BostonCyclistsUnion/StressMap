@@ -240,12 +240,14 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
 
     return sumLTS, ltsGrades
 
-def plot_region(dfRegion, sumLTS, title, posData, mdate):
+def plot_region(dfRegion, sumLTS, layout, posData, mdate):
     fig, ax = plt.subplots(
         1,1, 
         figsize=(9,9),
         )
-    width, height = np.array([1.0, 1.0]) * 0.08 # Size of pie charts, % of plot
+
+    width = layout['width'] - layout['width_reduction']
+    height = layout['height'] - layout['height_reduction']
 
     posData = posData.sort_index()
     
@@ -287,7 +289,8 @@ def plot_region(dfRegion, sumLTS, title, posData, mdate):
 
     ax.axis(False)
     ax.set_title(
-        title,
+        layout['title'],
+        wrap=True,
         fontdict={
             'size': 16,
             'weight': 'bold'
@@ -319,21 +322,28 @@ def plot_region(dfRegion, sumLTS, title, posData, mdate):
     for r, posRegion in posData.iterrows():
         # print(f'Adding [{r}] to figure')
         region = dfRegion[dfRegion['name'] == posRegion.name]
-        # print(f'{r} | {posRegion.name} | {region['name']}')        
-        coords = region[['region_centroid_x', 'region_centroid_y']].values.flatten().tolist()
-        # print(f'coords: {coords}')
-        # x_fig, y_fig = transData.transform(coords)
+        # print(f'{r} | {posRegion.name} | {region['name']}')      
 
-        # print(f'Drawing annotation for [{r}]')
-        ax.annotate(
-            posRegion['pie_annotation'],
-            xytext=(coords), textcoords='data',
-            xy=posRegion[['x_axes','y_axes']], xycoords='axes fraction',
-            # arrowprops={
-            #     'arrowstyle': "-",
-            #     'connectionstyle': "arc3"
-            #     }
-            )
+        # Add annotation to a region on the plotted map (e.g. district number)
+        if ('pie_annotation' in posRegion) and (posRegion['pie_annotation'] is not None):
+            # print(f'Drawing annotation for [{r}]')
+            coords_centroid = region[['region_centroid_x', 'region_centroid_y']].values.flatten().tolist()
+            # print(f'\tcentroid coords: {coords_centroid}')
+            if posRegion['pie_annotation_off'] is None:
+                coords_annotation = coords_centroid
+            else:
+                coords_annotation = list(np.array(coords_centroid) + np.array(posRegion['pie_annotation_off']))
+                # print(f'\tannotation coords: {coords_annotation}')
+            # x_fig, y_fig = transData.transform(coords)
+            ax.annotate(
+                posRegion['pie_annotation'],
+                xytext=(coords_annotation), textcoords='data',
+                xy=posRegion[['x_axes','y_axes']], xycoords='axes fraction',
+                # arrowprops={
+                #     'arrowstyle': "-",
+                #     'connectionstyle': "arc3"
+                #     }
+                )
 
         # print(f'Plotting pie chart for [{r}]')
         pie_ax = fig.add_axes([posRegion['x_fig'] - width/2, posRegion['y_fig'] - height/2, width, height], aspect='equal')
@@ -354,7 +364,12 @@ def plot_region(dfRegion, sumLTS, title, posData, mdate):
             pieTitle, 
             y=1.0, pad=-3, 
             fontdict={'size': 7},
-            backgroundcolor=(1,1,1,0.8),
+            # backgroundcolor=(1,1,1,0.8),
+            bbox={
+                'boxstyle': "round",
+                'facecolor': (1,1,1,0.8),                
+                'edgecolor': (0.8,0.8,0.8),
+                },
             zorder=0
             )
 
@@ -392,7 +407,7 @@ def plot_region(dfRegion, sumLTS, title, posData, mdate):
     with PIL.Image.open(filename) as arr_img:
         imagebox = OffsetImage(arr_img, zoom=0.03)
     imagebox.image.axes = ax
-    xyLogo = (0, 1)
+    xyLogo = (0, 0.12)
     ab = AnnotationBbox(
         imagebox, xy=xyLogo,
         xycoords='axes fraction',
@@ -421,7 +436,7 @@ def plot_region(dfRegion, sumLTS, title, posData, mdate):
     # fig.tight_layout()
 
     plt.savefig(
-        Path(FOLDER_OUT,f'plot_[{title}].png'), 
+        Path(FOLDER_OUT,f'plot_[{layout['filename']}].png'), 
         bbox_inches ="tight",
         dpi=300,
         )
@@ -476,118 +491,143 @@ def plot_all(regions, regionsStats, regionsGrades, mdate):
     for n in [0,1,2]:
         # dfRegion = regions[n]
         if n==0: # Cities
-            title, posData = plot_layout_city(regionsGrades[n])
+            layout, posData = plot_layout_city(regionsGrades[n])
         elif n==1: # Neighborhoods
-            title, posData = plot_layout_neighborhood(regionsGrades[n])    
+            layout, posData = plot_layout_neighborhood(regionsGrades[n])    
         elif n==2: # Boston Council
-            title, posData = plot_layout_council(regionsGrades[n])
+            layout, posData = plot_layout_council(regionsGrades[n])
         # sumLTS = regionsStats[n]
 
         posData = posData.sort_index()
 
-        plot_region(regions[n], regionsStats[n], title, posData, mdate)
+        plot_region(regions[n], regionsStats[n], layout, posData, mdate)
+
+LAYOUT = { # Standard graph layout parameters
+    # Size of grid for pie charts
+    'height': 0.1,
+    'width': 0.1,
+    # How much smaller the pie charts should be from the grid, for spacing and text overlap
+    'height_reduction': 0.02,
+    'width_reduction': 0.02,
+}
 
 def plot_layout_city(grades):
-    title = 'Bike Stess by City'
+    layout = LAYOUT
+    layout['filename'] = 'Bike Comfort by City'
+    layout['title'] = 'Boston is falling behind its neighborhoods in Bike Comfort'
+    layout['height'] = 0.17
+    layout['width'] = 0.17
+    
     style = 'all'
-    height = 0.2
+    offX = 0.5
+    offY = 0.3
 
     posData = pd.DataFrame(
-        [
-            ['Somerville',  *pie_pos(5, 0, style=style, height=height), None],
-            ['Boston',      *pie_pos(3, 0, style=style, height=height), None],
-            ['Cambridge',   *pie_pos(4, 0, style=style, height=height), None],
-            ['Brookline',   *pie_pos(6, 0, style=style, height=height), None],
+        [            
+            ['Boston',      *pie_pos(0 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), None],
+            ['Cambridge',   *pie_pos(1 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), None],
+            ['Somerville',  *pie_pos(2 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), None],
+            ['Brookline',   *pie_pos(3 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), None],
         ], columns=['pie_title', 'x_axes', 'y_axes', 'pie_annotation']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
     posData = grades_to_cmap(posData)
 
-    return title, posData
+    return layout, posData
 
 def plot_layout_neighborhood(grades):
-    title = 'Bike Stess by Neighborhood'
+    layout = LAYOUT
+    layout['filename'] = 'Bike Comfort by Neighborhood'
+    layout['title'] = "Only a few of Boston's neighborhoods have higher Bike Comfort than the worst Cambridge neighborhoods"
+    layout['height'] = 0.14
+    layout['width'] = 0.14
+    layout['width_reduction'] = 0.05
+    layout['height_reduction'] = 0.03
+    
     cam = 'left_2'
     bos = 'right'
-    height = 0.12
-    width = 0.14
-    off = 0.5
+    offXb = -1.0
+    offYb = 0.0
 
     # print(grades)
     posData = pd.DataFrame(
         [
-            ['Allston',         *pie_pos(0-off,7, style=bos, height=height, width=width), None],
-            ['Back Bay',        *pie_pos(1-off,7, style=bos, height=height, width=width), None],
-            ['Bay Village',     *pie_pos(2-off,7, style=bos, height=height, width=width), None],
-            ['Beacon Hill',     *pie_pos(3-off,7, style=bos, height=height, width=width), None],
-            ['Brighton',        *pie_pos(0-off,6, style=bos, height=height, width=width), None],
-            ['Charlestown',     *pie_pos(1-off,6, style=bos, height=height, width=width), None],
-            ['Chinatown',       *pie_pos(2-off,6, style=bos, height=height, width=width), None],
-            ['Dorchester',      *pie_pos(3-off,6, style=bos, height=height, width=width), None],
-            ['Downtown',        *pie_pos(0-off,5, style=bos, height=height, width=width), None],
-            ['East Boston',     *pie_pos(1-off,5, style=bos, height=height, width=width), None],
-            ['Fenway-Kenmore',  *pie_pos(2-off,5, style=bos, height=height, width=width), None],
-            ['Harbor Islands',  *pie_pos(3-off,5, style=bos, height=height, width=width), None],
-            ['Hyde Park',       *pie_pos(0-off,4, style=bos, height=height, width=width), None],
-            ['Jamaica Plain',   *pie_pos(1-off,4, style=bos, height=height, width=width), None],
-            ['Leather District',*pie_pos(2-off,4, style=bos, height=height, width=width), None],
-            ['Longwood',        *pie_pos(3-off,4, style=bos, height=height, width=width), None],
-            ['Mattapan',        *pie_pos(0-off,3, style=bos, height=height, width=width), None],
-            ['Mission Hill',    *pie_pos(1-off,3, style=bos, height=height, width=width), None],
-            ['North End',       *pie_pos(2-off,3, style=bos, height=height, width=width), None],
-            ['Riverside',       *pie_pos(3-off,3, style=bos, height=height, width=width), None],
-            ['Roslindale',      *pie_pos(0-off,2, style=bos, height=height, width=width), None],
-            ['Roxbury',         *pie_pos(1-off,2, style=bos, height=height, width=width), None],
-            ['Seaport',         *pie_pos(2-off,2, style=bos, height=height, width=width), None],
-            ['South Boston',    *pie_pos(3-off,2, style=bos, height=height, width=width), None],
-            ['South End',       *pie_pos(0-off,1, style=bos, height=height, width=width), None],
-            ['West End',        *pie_pos(1-off,1, style=bos, height=height, width=width), None],
-            ['West Roxbury',    *pie_pos(2-off,1, style=bos, height=height, width=width), None],
+            ['Allston',         *pie_pos(0 +offXb,  6 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Back Bay',        *pie_pos(1 +offXb,  6 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Bay Village',     *pie_pos(2 +offXb,  6 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Beacon Hill',     *pie_pos(3 +offXb,  6 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Brighton',        *pie_pos(0 +offXb,  5 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Charlestown',     *pie_pos(1 +offXb,  5 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Chinatown',       *pie_pos(2 +offXb,  5 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Dorchester',      *pie_pos(3 +offXb,  5 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Downtown',        *pie_pos(0 +offXb,  4 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['East Boston',     *pie_pos(1 +offXb,  4 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Fenway-Kenmore',  *pie_pos(2 +offXb,  4 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Harbor Islands',  *pie_pos(3 +offXb,  4 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Hyde Park',       *pie_pos(0 +offXb,  3 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Jamaica Plain',   *pie_pos(1 +offXb,  3 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Leather District',*pie_pos(2 +offXb,  3 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Longwood',        *pie_pos(3 +offXb,  3 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Mattapan',        *pie_pos(0 +offXb,  2 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Mission Hill',    *pie_pos(1 +offXb,  2 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['North End',       *pie_pos(2 +offXb,  2 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Riverside',       *pie_pos(3 +offXb,  2 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Roslindale',      *pie_pos(0 +offXb,  1 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Roxbury',         *pie_pos(1 +offXb,  1 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['Seaport',         *pie_pos(2 +offXb,  1 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['South Boston',    *pie_pos(3 +offXb,  1 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['South End',       *pie_pos(0 +offXb,  0 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['West End',        *pie_pos(1 +offXb,  0 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
+            ['West Roxbury',    *pie_pos(2 +offXb,  0 +offYb, style=bos, height=layout['height'], width=layout['width']), None],
             
-            ['Baldwin',             *pie_pos(0,6, style=cam, height=height, width=width), None],
-            ['Cambridge Highlands', *pie_pos(1,6, style=cam, height=height, width=width), None],
-            ['Cambridgeport',       *pie_pos(0,5, style=cam, height=height, width=width), None],
-            ['East Cambridge',      *pie_pos(1,5, style=cam, height=height, width=width), None],
-            ['MIT',                 *pie_pos(0,4, style=cam, height=height, width=width), None],
-            ['Mid-Cambridge',       *pie_pos(1,4, style=cam, height=height, width=width), None],
-            ['Neighborhood Nine',   *pie_pos(0,3, style=cam, height=height, width=width), None],
-            ['North Cambridge',     *pie_pos(1,3, style=cam, height=height, width=width), None],
-            ['Strawberry Hill',     *pie_pos(0,2, style=cam, height=height, width=width), None],
-            ['The Port',            *pie_pos(1,2, style=cam, height=height, width=width), None],
-            ['Wellington-Harrington', *pie_pos(0,1, style=cam, height=height, width=width), None],
-            ['West Cambridge',      *pie_pos(1,1, style=cam, height=height, width=width), None],
+            ['Baldwin',                 *pie_pos(0, 6, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Cambridge Highlands',     *pie_pos(1, 6, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Cambridgeport',           *pie_pos(0, 5, style=cam, height=layout['height'], width=layout['width']), None],
+            ['East Cambridge',          *pie_pos(1, 5, style=cam, height=layout['height'], width=layout['width']), None],
+            ['MIT',                     *pie_pos(0, 4, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Mid-Cambridge',           *pie_pos(1, 4, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Neighborhood Nine',       *pie_pos(0, 3, style=cam, height=layout['height'], width=layout['width']), None],
+            ['North Cambridge',         *pie_pos(1, 3, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Strawberry Hill',         *pie_pos(0, 2, style=cam, height=layout['height'], width=layout['width']), None],
+            ['The Port',                *pie_pos(1, 2, style=cam, height=layout['height'], width=layout['width']), None],
+            ['Wellington-Harrington',   *pie_pos(0, 1, style=cam, height=layout['height'], width=layout['width']), None],
+            ['West Cambridge',          *pie_pos(1, 1, style=cam, height=layout['height'], width=layout['width']), None],
         ], columns=['pie_title', 'x_axes', 'y_axes', 'pie_annotation']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
     posData = grades_to_cmap(posData)
 
-    return title, posData
+    return layout, posData
 
 def plot_layout_council(grades):
-    title = 'Bike Stress by Boston Council District'
-
-    height = 0.25
-    width = 0.13
+    layout = LAYOUT
+    layout['filename'] = 'Bike Comfort by Boston Council'
+    layout['title'] = 'Boston Council District Bike Comfort Grades'
+    layout['height'] = 0.16
+    layout['width'] = 0.14
+    layout['height_reduction'] = 0.03
+    
     offX = -1.0
-    offY = 0.0
+    offY = 0.3
     style = 'right'
+
     posData = pd.DataFrame(
         [
-            ['District 1', 'Councilor', *pie_pos(-1+offX,2+offY, style=style, height=height, width=width), '1'],
-            ['District 2', 'Councilor', *pie_pos(-0+offX,2+offY, style=style, height=height, width=width), '2'],
-            ['District 3', 'Councilor', *pie_pos(-2+offX,1+offY, style=style, height=height, width=width), '3'],
-            ['District 4', 'Councilor', *pie_pos(-1+offX,1+offY, style=style, height=height, width=width), '4'],
-            ['District 5', 'Councilor', *pie_pos(-0+offX,1+offY, style=style, height=height, width=width), '5'],
-            ['District 6', 'Councilor', *pie_pos(-3+offX,0+offY, style=style, height=height, width=width), '6'],
-            ['District 7', 'Councilor', *pie_pos(-2+offX,0+offY, style=style, height=height, width=width), '7'],
-            ['District 8', 'Councilor', *pie_pos(-1+offX,0+offY, style=style, height=height, width=width), '8'],
-            ['District 9', 'Councilor', *pie_pos(-0+offX,0+offY, style=style, height=height, width=width), '9'],
-        ], columns=['pie_title', 'pie_subtitle', 'x_axes', 'y_axes', 'pie_annotation']
+            ['District 1', 'Councilor', *pie_pos(-1 +offX, 2 +offY, style=style, height=layout['height'], width=layout['width']), '1', None],
+            ['District 2', 'Councilor', *pie_pos(-0 +offX, 2 +offY, style=style, height=layout['height'], width=layout['width']), '2', None],
+            ['District 3', 'Councilor', *pie_pos(-2 +offX, 1 +offY, style=style, height=layout['height'], width=layout['width']), '3', [-1700,0]],
+            ['District 4', 'Councilor', *pie_pos(-1 +offX, 1 +offY, style=style, height=layout['height'], width=layout['width']), '4', None],
+            ['District 5', 'Councilor', *pie_pos(-0 +offX, 1 +offY, style=style, height=layout['height'], width=layout['width']), '5', None],
+            ['District 6', 'Councilor', *pie_pos(-3 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), '6', [0,250]],
+            ['District 7', 'Councilor', *pie_pos(-2 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), '7', None],
+            ['District 8', 'Councilor', *pie_pos(-1 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), '8', [250,0]],
+            ['District 9', 'Councilor', *pie_pos(-0 +offX, 0 +offY, style=style, height=layout['height'], width=layout['width']), '9', None],
+        ], columns=['pie_title', 'pie_subtitle', 'x_axes', 'y_axes', 'pie_annotation', 'pie_annotation_off']
         ).set_index('pie_title')
     posData = pd.concat([posData, grades], axis=1)
     posData = grades_to_cmap(posData)
     
-    return title, posData
+    return layout, posData
 
 def process_data():
     ltsGDF, mdate = load_lts_data('data/GreaterBoston_4_all_lts.csv')
