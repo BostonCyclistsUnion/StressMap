@@ -179,8 +179,10 @@ def ensure_four_lts_series(ltsSeries):
 
 def spatial_join(gdf, region, cols):
     print('\t...Conducting spatial join')
+    print(f'\t\t{gdf.shape=}')
     gdf = gdf.sjoin(region[cols + ['geometry']], how='inner', predicate='intersects')
     gdf = gdf.drop('index_right', axis=1)
+    print(f'\t\t{gdf.shape=}')
     # print(f'gdf Columns: {gdf.columns[-5:]}')
     return gdf
 
@@ -656,7 +658,7 @@ def process_data():
         regionsStats.append(regionStats)
         regionsGrades.append(ltsGrades)
 
-    return regions, regionsStats, regionsGrades, mdate
+    return ltsGDF, regions, regionsStats, regionsGrades, mdate
 
 MA_LAND = load_region('mass_landonly', True)
 MA_LAND = MA_LAND.drop(columns=MA_LAND.columns[:-1])
@@ -664,5 +666,5 @@ MA_RIVER = load_region('mass_rivers', True)
 MA_RIVER = MA_RIVER.drop(columns=MA_RIVER.columns[:-1])
    
 if __name__ == '__main__':
-    regions, regionsStats, regionsGrades, mdate = process_data()
+    ltsGDF, regions, regionsStats, regionsGrades, mdate = process_data()
     plot_all(regions, regionsStats, regionsGrades, mdate)
