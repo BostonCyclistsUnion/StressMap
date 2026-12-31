@@ -7,8 +7,8 @@ Outputs:
     ** raw values
     ** filtered to exclude ways that are not significant for traveling across town
 '''
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 import geopandas as gpd
 import matplotlib
@@ -19,7 +19,7 @@ import pandas as pd
 import PIL
 from matplotlib import colorizer
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.offsetbox import AnnotationBbox, DrawingArea, OffsetImage, TextArea
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage  #, TextArea, DrawingArea
 
 import LTS_OSM
 
@@ -28,6 +28,9 @@ AREA_CONVERT = 3.861022e-7 # Convert from m^2 to mi^2
 COLOR_SCALE = ['#007191', '#62c8d3', '#f47a00', '#d31f11'] # From https://github.com/BostonCyclistsUnion/LabsWebsiteMap/blob/1caed6ebf02f19a3556ace58faef8e78382d86df/src/Map.jsx#L32
 FOLDER_IMG = './img'
 FOLDER_OUT = './out'
+FOLDER_DATA = 'data'
+FOLDER_QUERY = 'query'
+FOLDER_PLOT = 'plots'
 
 def create_labs_colormap():
     colors = COLOR_SCALE
@@ -53,9 +56,9 @@ def create_labs_colormap():
 CMAP = create_labs_colormap()
 
 # %% Load Data
-def load_lts_data(data='data/GreaterBoston_4_all_lts.csv'):
-    print(f'Loading LTS data from {data}...')
-    gdf = LTS_OSM.read_lts_csv(data)
+def load_lts_data(filePath='data/GreaterBoston_4_all_lts.csv'):
+    print(f'Loading LTS data from {filePath}...')
+    gdf = LTS_OSM.read_lts_csv(filePath)
     gdf.to_crs(CRS, inplace=True)
     gdf = get_centroid(gdf)
 
@@ -64,10 +67,10 @@ def load_lts_data(data='data/GreaterBoston_4_all_lts.csv'):
 
     # Get modification time of file
     # ti_m = os.path.getmtime(path)
-    mdate = datetime.fromtimestamp(Path(data).stat().st_mtime)
+    mdate = datetime.fromtimestamp(Path(filePath).stat().st_mtime)
     print(f'\tfile modified at {mdate.strftime("%Y-%m-%d")}')
 
-    print(f'\t...{data} loaded and cleaned')
+    print(f'\t...{filePath} loaded and cleaned')
     return gdf, mdate
 
 def load_region(regionName, local=False):
@@ -237,7 +240,7 @@ def get_stats(gdf, cols, outCSV, outFilter=False):
         ltsGrade = int(np.floor(np.sum(ltsPercent * ltsWeights) * 100))
         ltsGrades.append([rL[col1], ltsGrade])
     ltsGrades = pd.DataFrame(ltsGrades, columns=['name', 'LTS_grade']).set_index('name')
-    ltsGrades.to_csv(Path(f'{outCSV}_grades.csv'))
+    ltsGrades.to_csv(Path(FOLDER_OUT, f'{outCSV}_grades.csv'))
     print(f'\tSaved {outCSV}_grades.csv')
 
     return sumLTS, ltsGrades
@@ -632,8 +635,11 @@ def plot_layout_council(grades):
     
     return layout, posData
 
-def process_data():
-    ltsGDF, mdate = load_lts_data('data/GreaterBoston_4_all_lts.csv')
+def process_data(dataName='GreaterBoston'):
+
+    filePath=f'{FOLDER_DATA}/{dataName}_4_all_lts.csv'
+
+    ltsGDF, mdate = load_lts_data(filePath)
     ltsGDF = get_centroid(ltsGDF)
     ltsGDF = get_way_length(ltsGDF)
 

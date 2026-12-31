@@ -1,531 +1,536 @@
 ,neighborhood,LTS,highway,length
-10,Allston,1.0,cycleway,23976.68020953806
-15,Allston,1.0,trunk,1159.8060529558816
-16,Allston,1.0,trunk_link,0.0
-17,Allston,2.0,living_street,2176.2968054296844
-18,Allston,2.0,primary,5372.149468502783
-20,Allston,2.0,secondary,4645.603326074615
-22,Allston,2.0,tertiary,11258.993320631767
-23,Allston,2.0,trunk,0.0
-24,Allston,2.0,unclassified,1128.1811522917421
-25,Allston,3.0,living_street,0.0
-26,Allston,3.0,primary,11784.380426693304
-27,Allston,3.0,primary_link,297.2743707214727
-29,Allston,3.0,secondary,1257.9338246235263
-30,Allston,3.0,secondary_link,0.0
-31,Allston,3.0,tertiary,879.8626518884495
-32,Allston,3.0,trunk,0.0
-33,Allston,3.0,unclassified,0.0
-34,Allston,4.0,primary,0.0
-35,Allston,4.0,trunk,0.0
-36,Allston,4.0,unclassified,427.5487172928299
-44,Back Bay,1.0,cycleway,4845.080817754745
-47,Back Bay,1.0,primary,729.9306329731436
-49,Back Bay,1.0,secondary,555.298566890777
-51,Back Bay,2.0,primary,7597.297164636712
-53,Back Bay,2.0,secondary,652.3370858147969
-55,Back Bay,2.0,unclassified,17.48754370013571
-56,Back Bay,3.0,primary,7752.107697584197
-57,Back Bay,3.0,primary_link,0.0
-59,Back Bay,3.0,secondary,4987.228356067514
-60,Back Bay,3.0,secondary_link,0.0
-61,Back Bay,3.0,trunk_link,0.0
-65,Baldwin,1.0,cycleway,756.1863955595386
-71,Baldwin,2.0,primary,0.0
-72,Baldwin,2.0,primary_link,0.0
-74,Baldwin,2.0,secondary,0.0
-76,Baldwin,2.0,tertiary,2511.5322334991715
-77,Baldwin,3.0,primary,0.0
-78,Baldwin,3.0,primary_link,0.0
-80,Baldwin,3.0,secondary,1261.5905272792284
-85,Bay Village,1.0,primary,274.93026928141643
-87,Bay Village,2.0,primary,225.5562434036296
-89,Bay Village,2.0,secondary,0.0
-91,Bay Village,3.0,primary,679.9495043956085
-92,Bay Village,3.0,primary_link,0.0
-93,Bay Village,3.0,secondary,0.0
-94,Bay Village,3.0,secondary_link,0.0
-95,Bay Village,3.0,tertiary,0.0
-103,Beacon Hill,1.0,cycleway,2630.8836817929687
-107,Beacon Hill,1.0,primary,236.5789799883716
-110,Beacon Hill,2.0,primary,1872.0122789517627
-113,Beacon Hill,2.0,trunk,0.0
-114,Beacon Hill,3.0,primary,3068.73420875003
-115,Beacon Hill,3.0,primary_link,16.046721331828703
-117,Beacon Hill,3.0,secondary,920.9399425546529
-118,Beacon Hill,3.0,trunk,0.0
-119,Beacon Hill,3.0,trunk_link,0.0
-120,Beacon Hill,3.0,unclassified,0.0
-121,Beacon Hill,4.0,trunk,0.0
-122,Beacon Hill,4.0,unclassified,16.863000222506106
-131,Brighton,1.0,cycleway,19225.625652741102
-134,Brighton,1.0,primary,3798.780949836412
-136,Brighton,1.0,secondary,0.0
-138,Brighton,2.0,primary,5856.010955320966
-140,Brighton,2.0,secondary,7866.962136446695
-142,Brighton,2.0,tertiary,20930.13246289442
-143,Brighton,2.0,unclassified,3675.5502339788136
-144,Brighton,3.0,primary,13239.719148312923
-145,Brighton,3.0,primary_link,2093.790085307786
-147,Brighton,3.0,secondary,6051.79658163957
-148,Brighton,3.0,secondary_link,0.0
-149,Brighton,3.0,tertiary,3747.133552608176
-150,Brighton,4.0,secondary,1457.8585653983614
-151,Brighton,4.0,unclassified,3693.4775440690987
-154,Cambridge Highlands,1.0,cycleway,11561.751706169405
-157,Cambridge Highlands,2.0,primary,0.0
-159,Cambridge Highlands,2.0,secondary,913.4536097611388
-161,Cambridge Highlands,2.0,tertiary,967.4490817276683
-162,Cambridge Highlands,3.0,primary,2331.3751063708132
-164,Cambridge Highlands,3.0,tertiary_link,0.0
-165,Cambridge Highlands,3.0,trunk,0.0
-166,Cambridge Highlands,4.0,trunk,0.0
-167,Cambridge Highlands,4.0,unclassified,358.55955468172596
-174,Cambridgeport,1.0,cycleway,3613.4353039036164
-178,Cambridgeport,1.0,primary,0.0
-181,Cambridgeport,1.0,track,123.5197496993661
-182,Cambridgeport,1.0,trunk,1096.488554767846
-183,Cambridgeport,2.0,living_street,282.41537141608165
-184,Cambridgeport,2.0,primary,3196.502867158578
-186,Cambridgeport,2.0,secondary,4476.961969271195
-188,Cambridgeport,2.0,tertiary,6399.544280724409
-189,Cambridgeport,2.0,unclassified,244.7212986938228
-190,Cambridgeport,3.0,primary,3167.6563361744265
-191,Cambridgeport,3.0,primary_link,0.0
-193,Cambridgeport,3.0,secondary,170.20553886932512
-194,Cambridgeport,3.0,tertiary,0.0
-195,Cambridgeport,3.0,trunk,1113.830085006325
-196,Cambridgeport,3.0,trunk_link,0.0
-197,Cambridgeport,4.0,trunk,611.0480294894992
-198,Cambridgeport,4.0,trunk_link,0.0
-199,Cambridgeport,4.0,unclassified,231.79336223769533
-206,Charlestown,1.0,cycleway,9901.1086557456
-210,Charlestown,1.0,primary,0.0
-213,Charlestown,1.0,track,200.4080937438251
-214,Charlestown,2.0,primary,3170.9999830615516
-216,Charlestown,2.0,secondary,2274.1396150641285
-218,Charlestown,2.0,tertiary,91.31468092200024
-219,Charlestown,2.0,unclassified,2112.226163483235
-220,Charlestown,3.0,primary,6706.488754152019
-221,Charlestown,3.0,primary_link,0.0
-223,Charlestown,3.0,secondary,13424.067696954544
-224,Charlestown,3.0,tertiary,0.0
-225,Charlestown,3.0,unclassified,0.0
-226,Charlestown,4.0,primary,206.58193349211348
-227,Charlestown,4.0,secondary,0.0
-228,Charlestown,4.0,unclassified,5448.690901825808
-232,Chinatown,1.0,cycleway,949.7578072824417
-236,Chinatown,1.0,primary,23.08247266586303
-238,Chinatown,1.0,unclassified,196.72853922825877
-239,Chinatown,2.0,primary,500.65899785229243
-241,Chinatown,2.0,secondary,0.0
-243,Chinatown,3.0,primary,1476.8377521503376
-245,Chinatown,3.0,secondary,1396.716634444209
-246,Chinatown,3.0,secondary_link,0.0
-247,Chinatown,3.0,unclassified,0.0
-248,Chinatown,4.0,primary,0.0
-260,Dorchester,1.0,cycleway,25832.031818748837
-263,Dorchester,1.0,primary,174.4846830362161
-265,Dorchester,1.0,secondary,1027.3226588562395
-267,Dorchester,1.0,tertiary,1043.6828591111846
-268,Dorchester,1.0,track,372.2673849812931
-269,Dorchester,1.0,trunk,0.0
-270,Dorchester,1.0,unclassified,757.9114927266867
-271,Dorchester,2.0,primary,7648.672056273922
-273,Dorchester,2.0,secondary,26230.87992064465
-275,Dorchester,2.0,tertiary,22979.535902009506
-276,Dorchester,2.0,unclassified,5700.48848469318
-277,Dorchester,3.0,primary,25305.834336726664
-278,Dorchester,3.0,primary_link,1754.570326845861
-280,Dorchester,3.0,secondary,37406.0048176473
-281,Dorchester,3.0,tertiary,7789.617705150105
-282,Dorchester,3.0,tertiary_link,0.0
-283,Dorchester,3.0,trunk,1029.6581246738756
-284,Dorchester,3.0,trunk_link,0.0
-285,Dorchester,3.0,unclassified,3191.9626682344096
-286,Dorchester,4.0,primary,0.0
-287,Dorchester,4.0,trunk,9457.007241968793
-288,Dorchester,4.0,trunk_link,392.2621254373371
-289,Dorchester,4.0,unclassified,328.43192102759724
-297,Downtown,1.0,cycleway,1485.132390772748
-301,Downtown,1.0,primary,0.0
-303,Downtown,1.0,secondary,145.31815129035178
-305,Downtown,1.0,unclassified,96.33264729856988
-306,Downtown,2.0,living_street,147.7592087511249
-307,Downtown,2.0,primary,2970.31027088717
-309,Downtown,2.0,secondary,1421.2231172991342
-311,Downtown,2.0,tertiary,121.24156190262477
-312,Downtown,2.0,unclassified,1182.818164126876
-313,Downtown,3.0,living_street,0.0
-314,Downtown,3.0,primary,13033.557713507933
-315,Downtown,3.0,primary_link,195.16674868891633
-317,Downtown,3.0,secondary,6516.318591555975
-318,Downtown,3.0,secondary_link,0.0
-319,Downtown,3.0,tertiary,0.0
-320,Downtown,3.0,unclassified,985.9295299766794
-321,Downtown,4.0,primary,542.8793807687506
-322,Downtown,4.0,unclassified,1224.955355324368
-335,East Boston,1.0,cycleway,17797.892676305077
-337,East Boston,1.0,living_street,245.0569270440627
-341,East Boston,1.0,track,2070.9034323770047
-342,East Boston,2.0,living_street,556.7136230871378
-343,East Boston,2.0,primary,1562.9783079433926
-345,East Boston,2.0,secondary,6678.54553299717
-347,East Boston,2.0,tertiary,7255.653069035686
-348,East Boston,2.0,tertiary_link,77.5671324715341
-349,East Boston,2.0,unclassified,3049.167375337184
-350,East Boston,3.0,primary,902.837214386527
-352,East Boston,3.0,secondary,29681.867379373587
-353,East Boston,3.0,secondary_link,0.0
-354,East Boston,3.0,tertiary,4161.3676846739445
-355,East Boston,3.0,tertiary_link,0.0
-356,East Boston,3.0,unclassified,378.3248450532413
-357,East Boston,4.0,secondary,2850.493064281385
-358,East Boston,4.0,trunk,0.0
-359,East Boston,4.0,trunk_link,0.0
-360,East Boston,4.0,unclassified,244.43793435790997
-367,East Cambridge,1.0,cycleway,19407.452626406597
-372,East Cambridge,1.0,trunk,0.0
-373,East Cambridge,2.0,living_street,0.0
-374,East Cambridge,2.0,primary,0.0
-376,East Cambridge,2.0,secondary,3600.0405054823786
-378,East Cambridge,2.0,tertiary,6879.001496123492
-379,East Cambridge,2.0,trunk,1153.7832484639869
-380,East Cambridge,2.0,unclassified,261.0578693591461
-381,East Cambridge,3.0,primary,2947.9191466955067
-382,East Cambridge,3.0,primary_link,0.0
-384,East Cambridge,3.0,secondary,3022.20586109285
-385,East Cambridge,3.0,tertiary,393.37058477596236
-386,East Cambridge,3.0,trunk,303.3392005018401
-387,East Cambridge,3.0,trunk_link,0.0
-388,East Cambridge,3.0,unclassified,0.0
-389,East Cambridge,4.0,primary,230.8130770882678
-390,East Cambridge,4.0,secondary,314.1827086173162
-391,East Cambridge,4.0,trunk,0.0
-392,East Cambridge,4.0,trunk_link,0.0
-393,East Cambridge,4.0,unclassified,693.7850205888462
-404,Fenway-Kenmore,1.0,cycleway,17722.760292500185
-408,Fenway-Kenmore,1.0,primary,1241.2528200890988
-411,Fenway-Kenmore,1.0,trunk_link,0.0
-412,Fenway-Kenmore,1.0,unclassified,888.8511409363708
-413,Fenway-Kenmore,2.0,primary,3967.2362669029326
-415,Fenway-Kenmore,2.0,secondary,924.8742433542652
-417,Fenway-Kenmore,2.0,tertiary,895.663238877079
-418,Fenway-Kenmore,2.0,trunk,1210.1904410896661
-419,Fenway-Kenmore,2.0,unclassified,4387.240490230136
-420,Fenway-Kenmore,3.0,primary,9751.400695652184
-421,Fenway-Kenmore,3.0,primary_link,0.0
-423,Fenway-Kenmore,3.0,secondary,3346.2548730896374
-424,Fenway-Kenmore,3.0,tertiary,1147.7129335700079
-425,Fenway-Kenmore,3.0,trunk,2409.576014910154
-426,Fenway-Kenmore,3.0,trunk_link,0.0
-427,Fenway-Kenmore,3.0,unclassified,1707.2542966341416
-428,Fenway-Kenmore,4.0,trunk,2287.9446806465094
-429,Fenway-Kenmore,4.0,trunk_link,0.0
-430,Fenway-Kenmore,4.0,unclassified,262.89936247126377
-435,Harbor Islands,1.0,cycleway,13959.55271005139
-439,Harbor Islands,3.0,secondary,2139.9541591056995
-445,Hyde Park,1.0,cycleway,27480.27686973534
-448,Hyde Park,1.0,primary,735.509009347353
-451,Hyde Park,1.0,track,604.4426410665034
-452,Hyde Park,2.0,primary,104.04566224077384
-454,Hyde Park,2.0,secondary,1906.329250228785
-456,Hyde Park,2.0,tertiary,13762.050597360825
-457,Hyde Park,3.0,primary,12987.318164346518
-458,Hyde Park,3.0,primary_link,0.0
-460,Hyde Park,3.0,secondary,31467.381593368664
-461,Hyde Park,3.0,secondary_link,25.534024577212726
-462,Hyde Park,3.0,tertiary,685.4185271589531
-463,Hyde Park,3.0,unclassified,117.52112166549426
-464,Hyde Park,4.0,secondary,0.0
-465,Hyde Park,4.0,unclassified,2630.4244487269407
-472,Jamaica Plain,1.0,cycleway,17357.58854228975
-474,Jamaica Plain,1.0,living_street,83.91381513178398
-477,Jamaica Plain,1.0,primary,0.0
-479,Jamaica Plain,1.0,secondary,2007.9711250162145
-481,Jamaica Plain,1.0,tertiary,131.70738602505537
-482,Jamaica Plain,1.0,track,519.9629239561261
-483,Jamaica Plain,2.0,living_street,548.8970147565624
-484,Jamaica Plain,2.0,primary,4451.683189969601
-486,Jamaica Plain,2.0,secondary,12896.358946905242
-487,Jamaica Plain,2.0,secondary_link,0.0
-489,Jamaica Plain,2.0,tertiary,20909.84091208676
-490,Jamaica Plain,2.0,trunk,0.0
-491,Jamaica Plain,2.0,unclassified,4334.903410009484
-492,Jamaica Plain,3.0,primary,5923.840472421015
-493,Jamaica Plain,3.0,primary_link,134.29367516187534
-495,Jamaica Plain,3.0,secondary,3990.157741367145
-496,Jamaica Plain,3.0,secondary_link,0.0
-497,Jamaica Plain,3.0,tertiary,2196.832482058876
-498,Jamaica Plain,3.0,trunk,12447.520034415931
-499,Jamaica Plain,3.0,unclassified,0.0
-500,Jamaica Plain,4.0,trunk,0.0
-501,Jamaica Plain,4.0,trunk_link,0.0
-502,Jamaica Plain,4.0,unclassified,488.12183319798436
-509,Leather District,2.0,primary,0.0
-512,Leather District,3.0,primary,415.21559186529595
-513,Leather District,3.0,secondary,679.0919171195031
-514,Leather District,4.0,primary,0.0
-519,Longwood,1.0,cycleway,3021.5285443007297
-522,Longwood,2.0,primary,0.0
-524,Longwood,2.0,secondary,1187.7642402041133
-526,Longwood,2.0,trunk,0.0
-527,Longwood,2.0,unclassified,3380.585568666189
-528,Longwood,3.0,primary,0.0
-530,Longwood,3.0,secondary,3314.085444635163
-531,Longwood,3.0,trunk,2732.389411225892
-532,Longwood,3.0,unclassified,0.0
-533,Longwood,4.0,trunk,1545.1033740493317
-534,Longwood,4.0,trunk_link,0.0
-535,Longwood,4.0,unclassified,1066.750014538196
-542,MIT,1.0,cycleway,14681.300836098208
-546,MIT,1.0,primary,384.17162834554836
-547,MIT,1.0,secondary,687.4253053540381
-549,MIT,2.0,primary,3922.8038120127226
-551,MIT,2.0,secondary,2625.1301091761925
-553,MIT,2.0,tertiary,829.7980175606108
-554,MIT,2.0,trunk,0.0
-555,MIT,2.0,unclassified,1294.7844973515798
-556,MIT,3.0,primary,1033.9863631042997
-557,MIT,3.0,primary_link,0.0
-559,MIT,3.0,secondary,301.3074541563491
-560,MIT,3.0,tertiary,104.88826699816877
-561,MIT,3.0,trunk,821.52130653072
-562,MIT,3.0,trunk_link,0.0
-563,MIT,3.0,unclassified,0.0
-564,MIT,4.0,trunk,4310.9409705351
-565,MIT,4.0,trunk_link,0.0
-566,MIT,4.0,unclassified,1368.735819601236
-571,Mattapan,1.0,cycleway,7062.622106978655
-576,Mattapan,1.0,track,195.68764733890458
-577,Mattapan,1.0,trunk,0.0
-579,Mattapan,2.0,secondary,5764.144209540815
-581,Mattapan,2.0,tertiary,4559.917100621208
-582,Mattapan,3.0,primary,4211.485280757498
-584,Mattapan,3.0,secondary,11838.368127382697
-585,Mattapan,3.0,tertiary,0.0
-586,Mattapan,3.0,trunk,0.0
-587,Mattapan,4.0,secondary,3754.075916080921
-588,Mattapan,4.0,trunk,2606.6649228536085
-589,Mattapan,4.0,trunk_link,648.5425715507304
-595,Mid-Cambridge,1.0,cycleway,2227.8933143823283
-598,Mid-Cambridge,1.0,primary,0.0
-600,Mid-Cambridge,1.0,secondary,1067.3009730104186
-602,Mid-Cambridge,2.0,primary,2684.848859153367
-604,Mid-Cambridge,2.0,secondary,5364.079053040094
-605,Mid-Cambridge,2.0,secondary_link,0.0
-607,Mid-Cambridge,2.0,tertiary,2759.89649683082
-608,Mid-Cambridge,3.0,primary,2062.9436569490413
-609,Mid-Cambridge,3.0,primary_link,0.0
-611,Mid-Cambridge,3.0,secondary,2375.4148596569853
-612,Mid-Cambridge,3.0,tertiary,0.0
-616,Mission Hill,1.0,cycleway,420.9509440181616
-623,Mission Hill,2.0,secondary,1789.9718862358036
-625,Mission Hill,2.0,tertiary,3218.2044795506736
-626,Mission Hill,3.0,primary,2434.74574919656
-627,Mission Hill,3.0,primary_link,0.0
-629,Mission Hill,3.0,secondary,3247.812217522081
-630,Mission Hill,3.0,secondary_link,0.0
-631,Mission Hill,3.0,tertiary,1377.191972880988
-632,Mission Hill,3.0,tertiary_link,0.0
-633,Mission Hill,3.0,trunk,1409.4063890426166
-634,Mission Hill,4.0,trunk_link,0.0
-635,Mission Hill,4.0,unclassified,136.18436735594517
-640,Neighborhood Nine,1.0,cycleway,4721.982520059668
-644,Neighborhood Nine,1.0,primary,125.66216988281121
-647,Neighborhood Nine,1.0,tertiary,219.08391101275419
-648,Neighborhood Nine,2.0,primary,1457.6652049938077
-649,Neighborhood Nine,2.0,primary_link,0.0
-651,Neighborhood Nine,2.0,secondary,228.55513097645152
-653,Neighborhood Nine,2.0,tertiary,4307.250059809531
-654,Neighborhood Nine,3.0,primary,6374.35816163267
-655,Neighborhood Nine,3.0,primary_link,0.0
-657,Neighborhood Nine,3.0,secondary,138.11373143944877
-658,Neighborhood Nine,3.0,tertiary,1657.2769806854535
-659,Neighborhood Nine,3.0,trunk,0.0
-668,North Cambridge,1.0,cycleway,9169.387636331672
-670,North Cambridge,1.0,living_street,225.03469523178595
-673,North Cambridge,1.0,primary,0.0
-675,North Cambridge,1.0,unclassified,492.80160422362013
-676,North Cambridge,2.0,living_street,56.21270296274241
-677,North Cambridge,2.0,primary,2196.457230290018
-679,North Cambridge,2.0,secondary,972.5117735926965
-681,North Cambridge,2.0,tertiary,1893.7802630918325
-682,North Cambridge,3.0,primary,2787.0176152855847
-683,North Cambridge,3.0,primary_link,19.959961505866296
-685,North Cambridge,3.0,secondary,0.0
-686,North Cambridge,3.0,tertiary,3321.63742169382
-687,North Cambridge,3.0,trunk,0.0
-688,North Cambridge,3.0,unclassified,2571.1571563617645
-689,North Cambridge,4.0,primary,99.13187344007108
-690,North Cambridge,4.0,trunk,2561.7535787188444
-691,North Cambridge,4.0,trunk_link,0.0
-692,North Cambridge,4.0,unclassified,1071.4627528288388
-698,North End,1.0,cycleway,2262.6376611553437
-704,North End,2.0,living_street,77.39449560759078
-705,North End,2.0,primary,0.0
-707,North End,2.0,secondary,1281.4568380607777
-709,North End,2.0,unclassified,125.50968577501513
-710,North End,3.0,living_street,0.0
-711,North End,3.0,primary,905.1308197098158
-712,North End,3.0,primary_link,0.0
-713,North End,3.0,secondary,3868.5042913174757
-714,North End,4.0,unclassified,696.9690159581373
-720,Riverside,1.0,cycleway,4428.275531062191
-724,Riverside,1.0,primary,0.0
-727,Riverside,2.0,primary,1977.6661350848071
-729,Riverside,2.0,secondary,2007.9923217901319
-731,Riverside,2.0,tertiary,462.0548148556454
-732,Riverside,2.0,unclassified,135.45311766940748
-733,Riverside,3.0,primary,4215.80858057937
-735,Riverside,3.0,secondary,0.0
-736,Riverside,3.0,tertiary,0.0
-737,Riverside,4.0,trunk,2662.312990335695
-742,Roslindale,1.0,cycleway,5704.25152890537
-746,Roslindale,1.0,primary,1564.9339716806003
-749,Roslindale,1.0,tertiary,0.0
-750,Roslindale,2.0,primary,6517.487734666416
-752,Roslindale,2.0,secondary,3246.486799248737
-754,Roslindale,2.0,tertiary,12646.285394763112
-755,Roslindale,2.0,unclassified,110.89678947355694
-756,Roslindale,3.0,primary,8214.987123921479
-757,Roslindale,3.0,primary_link,352.3434537220746
-759,Roslindale,3.0,secondary,6067.358732584544
-760,Roslindale,3.0,secondary_link,48.940819158424844
-761,Roslindale,3.0,tertiary,4084.2762360278302
-762,Roslindale,3.0,tertiary_link,0.0
-763,Roslindale,3.0,trunk,0.0
-764,Roslindale,4.0,primary,1745.0112280536614
-765,Roslindale,4.0,secondary,0.0
-766,Roslindale,4.0,unclassified,0.0
-772,Roxbury,1.0,cycleway,24075.276858504614
-776,Roxbury,1.0,primary,973.2013686589722
-778,Roxbury,1.0,secondary,295.5912029522912
-780,Roxbury,1.0,track,548.9140165462841
-781,Roxbury,2.0,primary,4434.676812662252
-783,Roxbury,2.0,secondary,6813.50866775064
-785,Roxbury,2.0,tertiary,12576.05507544143
-786,Roxbury,2.0,unclassified,3965.5491180073764
-787,Roxbury,3.0,primary,15688.543482339612
-788,Roxbury,3.0,primary_link,0.0
-790,Roxbury,3.0,secondary,30334.184954975855
-791,Roxbury,3.0,tertiary,821.0754315732222
-792,Roxbury,3.0,trunk,0.0
-793,Roxbury,3.0,unclassified,229.8629918383615
-794,Roxbury,4.0,secondary,0.0
-795,Roxbury,4.0,trunk,0.0
-796,Roxbury,4.0,unclassified,547.6591344909896
-804,Seaport,1.0,cycleway,11393.916446580286
-808,Seaport,1.0,secondary,1718.3055268018618
-810,Seaport,2.0,living_street,90.88895281729543
-811,Seaport,2.0,primary,0.0
-813,Seaport,2.0,secondary,1314.8845358742808
-815,Seaport,2.0,tertiary,5939.198564315427
-816,Seaport,2.0,unclassified,22.42971198080866
-817,Seaport,3.0,primary,5434.275491152353
-818,Seaport,3.0,primary_link,0.0
-820,Seaport,3.0,secondary,5670.108050766265
-821,Seaport,3.0,tertiary,4071.2141938680998
-822,Seaport,4.0,secondary,1507.669677056617
-823,Seaport,4.0,unclassified,3308.9866587099436
-830,South Boston,1.0,cycleway,18523.669002877108
-833,South Boston,1.0,primary,120.66262548281384
-836,South Boston,2.0,primary,4662.029478461469
-838,South Boston,2.0,secondary,3399.205373930803
-840,South Boston,2.0,tertiary,1427.0420034829988
-841,South Boston,2.0,unclassified,6109.770368857511
-842,South Boston,3.0,primary,18063.667041351648
-843,South Boston,3.0,primary_link,0.0
-845,South Boston,3.0,secondary,21542.406564007157
-846,South Boston,3.0,tertiary,3267.5199020490663
-847,South Boston,3.0,unclassified,0.0
-848,South Boston,4.0,primary,0.0
-849,South Boston,4.0,primary_link,0.0
-850,South Boston,4.0,unclassified,397.7141845407706
-857,South End,1.0,cycleway,4492.567581218271
-861,South End,1.0,primary,2016.8279453667196
-864,South End,2.0,primary,2719.8023087401057
-866,South End,2.0,secondary,2534.5581285514754
-868,South End,2.0,unclassified,582.0523921238682
-869,South End,3.0,primary,8686.118957880915
-870,South End,3.0,primary_link,0.0
-872,South End,3.0,secondary,10334.159702208022
-873,South End,4.0,primary,0.0
-874,South End,4.0,unclassified,150.72026054135054
-878,Strawberry Hill,1.0,cycleway,6408.630797083823
-881,Strawberry Hill,1.0,primary,287.5565031158396
-885,Strawberry Hill,2.0,tertiary,2061.6392452920954
-886,Strawberry Hill,3.0,primary,628.7124252851117
-888,Strawberry Hill,3.0,tertiary,0.0
-892,The Port,1.0,cycleway,873.618428754889
-895,The Port,1.0,primary,1223.678718567188
-897,The Port,1.0,secondary,720.0930913797056
-898,The Port,2.0,primary,4245.111175120084
-900,The Port,2.0,secondary,2582.7218046848902
-902,The Port,2.0,tertiary,1325.0512683133122
-903,The Port,3.0,primary,2077.106482872233
-905,The Port,3.0,secondary,2090.640176795183
-906,The Port,4.0,unclassified,605.1148239367222
-909,Wellington-Harrington,1.0,cycleway,1145.3132969996002
-913,Wellington-Harrington,1.0,secondary,354.6890811584129
-914,Wellington-Harrington,2.0,primary,3686.5790611350344
-916,Wellington-Harrington,2.0,secondary,3443.796273075541
-918,Wellington-Harrington,2.0,tertiary,675.3323969987167
-919,Wellington-Harrington,3.0,primary,762.7509212467425
-921,Wellington-Harrington,3.0,secondary,1487.7607373929245
-922,Wellington-Harrington,3.0,tertiary,0.0
-923,Wellington-Harrington,4.0,unclassified,129.59536514799453
-931,West Cambridge,1.0,cycleway,21369.263094643935
-935,West Cambridge,1.0,primary,1021.7883354983452
-938,West Cambridge,1.0,track,128.1640053961342
-939,West Cambridge,2.0,primary,2960.0733398828083
-940,West Cambridge,2.0,primary_link,0.0
-942,West Cambridge,2.0,secondary,2245.0174036276103
-944,West Cambridge,2.0,tertiary,7854.286997805637
-945,West Cambridge,3.0,living_street,0.0
-946,West Cambridge,3.0,primary,9614.736926972826
-947,West Cambridge,3.0,primary_link,0.0
-949,West Cambridge,3.0,secondary,4853.66040847383
-950,West Cambridge,3.0,tertiary,383.45190200808605
-951,West Cambridge,3.0,trunk,3527.109183169253
-952,West Cambridge,4.0,primary,0.0
-953,West Cambridge,4.0,secondary,209.98266167099084
-954,West Cambridge,4.0,trunk,4697.219432878397
-955,West Cambridge,4.0,trunk_link,0.0
-963,West End,1.0,cycleway,6118.7454363481265
-968,West End,1.0,unclassified,307.861270105149
-969,West End,2.0,primary,648.4916063789958
-971,West End,2.0,secondary,257.42775245654633
-973,West End,2.0,trunk,1555.0462891933525
-974,West End,2.0,trunk_link,0.0
-975,West End,2.0,unclassified,758.3609095542583
-976,West End,3.0,primary,3058.4287135282475
-977,West End,3.0,primary_link,0.0
-979,West End,3.0,secondary,2196.087663913854
-980,West End,3.0,trunk,0.0
-981,West End,3.0,unclassified,0.0
-982,West End,4.0,trunk,0.0
-983,West End,4.0,trunk_link,0.0
-984,West End,4.0,unclassified,0.0
-991,West Roxbury,1.0,cycleway,18310.927079922727
-994,West Roxbury,1.0,primary,168.45632513781476
-996,West Roxbury,1.0,secondary,2305.8261648635516
-998,West Roxbury,1.0,tertiary,136.3700192218488
-999,West Roxbury,1.0,track,11117.461014785182
-1000,West Roxbury,1.0,unclassified,98.71896693505327
-1001,West Roxbury,2.0,primary,560.7635933867372
-1003,West Roxbury,2.0,secondary,114.62320190289651
-1005,West Roxbury,2.0,tertiary,16781.478672677196
-1006,West Roxbury,3.0,primary,8628.98830337951
-1007,West Roxbury,3.0,primary_link,0.0
-1009,West Roxbury,3.0,secondary,22078.962719343155
-1010,West Roxbury,3.0,tertiary,1533.020743943658
-1011,West Roxbury,3.0,trunk,0.0
-1012,West Roxbury,4.0,primary,1215.5894581904681
-1014,West Roxbury,4.0,secondary,965.9676244585555
-1015,West Roxbury,4.0,trunk,0.0
-1016,West Roxbury,4.0,trunk_link,528.2965165745884
-1017,West Roxbury,4.0,unclassified,1264.2829967933421
+6,Allston,1.0,cycleway,27365.235972293736
+11,Allston,1.0,trunk_link,0.0
+12,Allston,2.0,living_street,2176.2968054296844
+13,Allston,2.0,primary,5334.229522730429
+15,Allston,2.0,secondary,4700.4121809611115
+17,Allston,2.0,tertiary,11364.552268347372
+18,Allston,2.0,trunk,1058.81874608742
+19,Allston,2.0,unclassified,1789.6358749501187
+20,Allston,3.0,living_street,0.0
+21,Allston,3.0,primary,12656.661292674744
+22,Allston,3.0,primary_link,345.19011112853605
+24,Allston,3.0,secondary,1203.410532473215
+25,Allston,3.0,secondary_link,0.0
+26,Allston,3.0,tertiary,780.792241129808
+27,Allston,3.0,trunk,813.3402431287466
+28,Allston,3.0,unclassified,0.0
+29,Allston,4.0,primary,0.0
+30,Allston,4.0,trunk,0.0
+31,Allston,4.0,trunk_link,0.0
+32,Allston,4.0,unclassified,283.8453443568749
+41,Back Bay,1.0,cycleway,4956.504617430767
+43,Back Bay,1.0,primary,729.9306329731436
+45,Back Bay,1.0,secondary,555.298566890777
+47,Back Bay,2.0,primary,7673.459937148136
+49,Back Bay,2.0,secondary,625.492058246826
+51,Back Bay,2.0,unclassified,17.48754370013571
+52,Back Bay,3.0,primary,7675.944926779408
+53,Back Bay,3.0,primary_link,0.0
+55,Back Bay,3.0,secondary,5014.073383635485
+56,Back Bay,3.0,secondary_link,0.0
+57,Back Bay,3.0,trunk_link,0.0
+61,Baldwin,1.0,cycleway,727.9448295370173
+66,Baldwin,1.0,secondary,0.0
+68,Baldwin,1.0,tertiary,277.1147398302167
+69,Baldwin,2.0,primary,0.0
+70,Baldwin,2.0,primary_link,0.0
+72,Baldwin,2.0,secondary,102.8421059917959
+74,Baldwin,2.0,tertiary,2234.417493668955
+75,Baldwin,3.0,primary,0.0
+76,Baldwin,3.0,primary_link,0.0
+78,Baldwin,3.0,secondary,1238.7733154433217
+83,Bay Village,1.0,primary,274.93026928141643
+85,Bay Village,2.0,primary,225.55732766063903
+87,Bay Village,2.0,secondary,0.0
+89,Bay Village,3.0,primary,669.3389386995433
+90,Bay Village,3.0,primary_link,0.0
+91,Bay Village,3.0,secondary,0.0
+92,Bay Village,3.0,secondary_link,0.0
+93,Bay Village,3.0,tertiary,0.0
+101,Beacon Hill,1.0,cycleway,3682.5106466485363
+105,Beacon Hill,1.0,primary,83.21347107026622
+108,Beacon Hill,2.0,primary,1491.0460811411244
+111,Beacon Hill,2.0,trunk,0.0
+112,Beacon Hill,3.0,primary,3560.538479473284
+113,Beacon Hill,3.0,primary_link,16.046721331828703
+114,Beacon Hill,3.0,secondary,920.9399425546529
+115,Beacon Hill,3.0,trunk,0.0
+116,Beacon Hill,3.0,trunk_link,0.0
+117,Beacon Hill,3.0,unclassified,0.0
+118,Beacon Hill,4.0,trunk,0.0
+124,Brighton,1.0,cycleway,19122.281753480784
+127,Brighton,1.0,primary,3798.780951631463
+129,Brighton,1.0,secondary,0.0
+131,Brighton,2.0,primary,4845.022250791738
+133,Brighton,2.0,secondary,7002.820702678276
+135,Brighton,2.0,tertiary,20931.794530213072
+136,Brighton,2.0,unclassified,3675.5502339788136
+137,Brighton,3.0,primary,16494.181468264807
+138,Brighton,3.0,primary_link,2147.3199109336547
+140,Brighton,3.0,secondary,7074.767732763844
+141,Brighton,3.0,secondary_link,0.0
+142,Brighton,3.0,tertiary,3747.133552608176
+143,Brighton,4.0,secondary,1823.6998725217554
+144,Brighton,4.0,unclassified,3690.548038817227
+147,Cambridge Highlands,1.0,cycleway,11561.75169917551
+150,Cambridge Highlands,2.0,primary,0.0
+152,Cambridge Highlands,2.0,secondary,913.4536097611388
+154,Cambridge Highlands,2.0,tertiary,967.4490817276683
+155,Cambridge Highlands,3.0,primary,2307.618999829413
+156,Cambridge Highlands,3.0,tertiary_link,0.0
+157,Cambridge Highlands,3.0,trunk,0.0
+158,Cambridge Highlands,4.0,trunk,0.0
+159,Cambridge Highlands,4.0,unclassified,358.55955468172596
+165,Cambridgeport,1.0,cycleway,5302.421192385767
+169,Cambridgeport,1.0,primary,0.0
+172,Cambridgeport,1.0,track,123.5197496993661
+173,Cambridgeport,1.0,trunk,0.0
+174,Cambridgeport,2.0,living_street,282.41537141608165
+175,Cambridgeport,2.0,primary,4068.6920312688235
+177,Cambridgeport,2.0,secondary,3159.9812562871202
+179,Cambridgeport,2.0,tertiary,6845.028723144816
+180,Cambridgeport,2.0,trunk,1066.9937144376433
+181,Cambridgeport,2.0,unclassified,244.7212986938228
+182,Cambridgeport,3.0,primary,2395.4264330009555
+183,Cambridgeport,3.0,primary_link,0.0
+185,Cambridgeport,3.0,secondary,1487.1862518533994
+186,Cambridgeport,3.0,tertiary,0.0
+187,Cambridgeport,3.0,trunk,1858.4613916509638
+188,Cambridgeport,3.0,trunk_link,0.0
+189,Cambridgeport,4.0,trunk,613.5578689503536
+190,Cambridgeport,4.0,trunk_link,0.0
+191,Cambridgeport,4.0,unclassified,231.79336223769533
+198,Charlestown,1.0,cycleway,8386.27967873098
+202,Charlestown,1.0,primary,0.0
+205,Charlestown,1.0,track,11.849809464910095
+206,Charlestown,2.0,primary,2084.639030231621
+208,Charlestown,2.0,secondary,1722.1655622236945
+210,Charlestown,2.0,tertiary,91.31468092200024
+211,Charlestown,2.0,unclassified,1524.686277852561
+212,Charlestown,3.0,primary,7792.849712402056
+213,Charlestown,3.0,primary_link,0.0
+215,Charlestown,3.0,secondary,13976.041749794978
+216,Charlestown,3.0,tertiary,0.0
+217,Charlestown,3.0,unclassified,0.0
+218,Charlestown,4.0,primary,206.58193349211348
+219,Charlestown,4.0,secondary,0.0
+220,Charlestown,4.0,unclassified,5359.889502141575
+224,Chinatown,1.0,cycleway,949.7578072824417
+228,Chinatown,1.0,primary,23.08247266586303
+230,Chinatown,1.0,unclassified,241.98542416307038
+231,Chinatown,2.0,primary,500.65900157200855
+233,Chinatown,2.0,secondary,0.0
+235,Chinatown,3.0,primary,1476.8377558700536
+237,Chinatown,3.0,secondary,1221.1981895946353
+238,Chinatown,3.0,secondary_link,0.0
+239,Chinatown,3.0,unclassified,0.0
+240,Chinatown,4.0,primary,0.0
+251,Dorchester,1.0,cycleway,25830.090724155925
+254,Dorchester,1.0,primary,176.6871374712807
+256,Dorchester,1.0,secondary,1027.3226588562395
+258,Dorchester,1.0,tertiary,1043.6828591111846
+259,Dorchester,1.0,track,372.2673849812931
+260,Dorchester,1.0,trunk,0.0
+261,Dorchester,1.0,unclassified,757.9114927266867
+262,Dorchester,2.0,primary,5568.694670763696
+264,Dorchester,2.0,secondary,10558.059424092797
+266,Dorchester,2.0,tertiary,15302.572011629534
+267,Dorchester,2.0,unclassified,5579.381364190118
+268,Dorchester,3.0,primary,27367.098071356035
+269,Dorchester,3.0,primary_link,1740.7576531303985
+271,Dorchester,3.0,secondary,53068.329698083326
+272,Dorchester,3.0,tertiary,15464.552401393805
+273,Dorchester,3.0,tertiary_link,0.0
+274,Dorchester,3.0,trunk,470.42645549167037
+275,Dorchester,3.0,trunk_link,0.0
+276,Dorchester,3.0,unclassified,3191.9626682344096
+277,Dorchester,4.0,primary,0.0
+278,Dorchester,4.0,trunk,9872.625599379015
+279,Dorchester,4.0,trunk_link,413.08291914153364
+280,Dorchester,4.0,unclassified,333.5139268060595
+288,Downtown,1.0,cycleway,1425.601789816764
+292,Downtown,1.0,primary,0.0
+294,Downtown,1.0,secondary,145.31815129035178
+296,Downtown,1.0,unclassified,96.33264729856988
+297,Downtown,2.0,living_street,147.7592087511249
+298,Downtown,2.0,primary,3365.171312552961
+300,Downtown,2.0,secondary,758.4705220126516
+302,Downtown,2.0,tertiary,121.24156190262477
+303,Downtown,2.0,unclassified,1182.818164126876
+304,Downtown,3.0,living_street,0.0
+305,Downtown,3.0,primary,12145.780534260164
+306,Downtown,3.0,primary_link,233.9894497285117
+308,Downtown,3.0,secondary,7171.261548438819
+309,Downtown,3.0,secondary_link,0.0
+310,Downtown,3.0,tertiary,0.0
+311,Downtown,3.0,unclassified,985.9295299766794
+312,Downtown,4.0,primary,542.8793807687506
+313,Downtown,4.0,unclassified,1082.8762714028408
+327,East Boston,1.0,cycleway,17797.892676305077
+329,East Boston,1.0,living_street,245.0569270440627
+333,East Boston,1.0,track,12.69639776975403
+334,East Boston,2.0,living_street,556.7136230871378
+335,East Boston,2.0,primary,781.47282050937
+337,East Boston,2.0,secondary,5515.8755821574505
+339,East Boston,2.0,tertiary,7275.192983201592
+340,East Boston,2.0,tertiary_link,77.5671324715341
+341,East Boston,2.0,unclassified,3141.640872211972
+342,East Boston,3.0,primary,1684.3195305064796
+344,East Boston,3.0,secondary,30820.627163510166
+345,East Boston,3.0,secondary_link,0.0
+346,East Boston,3.0,tertiary,4162.218500582985
+347,East Boston,3.0,unclassified,285.85134817845324
+348,East Boston,4.0,secondary,2838.280605970543
+349,East Boston,4.0,trunk,0.0
+350,East Boston,4.0,trunk_link,0.0
+351,East Boston,4.0,unclassified,244.43793435790997
+358,East Cambridge,1.0,cycleway,19683.644024691275
+362,East Cambridge,1.0,secondary,93.79505078570361
+364,East Cambridge,1.0,trunk,0.0
+365,East Cambridge,2.0,living_street,0.0
+366,East Cambridge,2.0,primary,0.0
+368,East Cambridge,2.0,secondary,3399.6236895004185
+370,East Cambridge,2.0,tertiary,6596.339141460245
+371,East Cambridge,2.0,trunk,1153.7832484639869
+372,East Cambridge,2.0,unclassified,418.8023043778949
+373,East Cambridge,3.0,primary,2947.967178753693
+374,East Cambridge,3.0,primary_link,0.0
+376,East Cambridge,3.0,secondary,3156.467602196417
+377,East Cambridge,3.0,tertiary,681.4322703044661
+378,East Cambridge,3.0,trunk,303.3392005018401
+379,East Cambridge,3.0,trunk_link,0.0
+380,East Cambridge,3.0,unclassified,0.0
+381,East Cambridge,4.0,primary,230.8130770882678
+382,East Cambridge,4.0,secondary,316.3142832805226
+383,East Cambridge,4.0,trunk,0.0
+384,East Cambridge,4.0,trunk_link,0.0
+385,East Cambridge,4.0,unclassified,536.0405855700974
+396,Fenway-Kenmore,1.0,cycleway,17714.71282443721
+400,Fenway-Kenmore,1.0,primary,1241.2527490104071
+403,Fenway-Kenmore,1.0,trunk_link,0.0
+404,Fenway-Kenmore,1.0,unclassified,983.6645528708608
+405,Fenway-Kenmore,2.0,primary,3721.9020543160022
+407,Fenway-Kenmore,2.0,secondary,897.0015849577533
+409,Fenway-Kenmore,2.0,tertiary,895.663238877079
+410,Fenway-Kenmore,2.0,trunk,1138.7198636941198
+411,Fenway-Kenmore,2.0,unclassified,4387.227666754284
+412,Fenway-Kenmore,3.0,primary,9991.030365232533
+413,Fenway-Kenmore,3.0,primary_link,0.0
+415,Fenway-Kenmore,3.0,secondary,3374.1275314861496
+416,Fenway-Kenmore,3.0,tertiary,1147.7129335700079
+417,Fenway-Kenmore,3.0,trunk,2453.930215974807
+418,Fenway-Kenmore,3.0,trunk_link,0.0
+419,Fenway-Kenmore,3.0,unclassified,1647.4332393906802
+420,Fenway-Kenmore,4.0,trunk,2155.996429951863
+421,Fenway-Kenmore,4.0,trunk_link,0.0
+422,Fenway-Kenmore,4.0,unclassified,168.08595053677385
+427,Harbor Islands,1.0,cycleway,13985.92311836985
+431,Harbor Islands,3.0,secondary,2139.710565356382
+437,Hyde Park,1.0,cycleway,29271.363868674678
+440,Hyde Park,1.0,primary,735.509009347353
+443,Hyde Park,1.0,track,604.4426410665034
+445,Hyde Park,2.0,secondary,1104.4411542241673
+447,Hyde Park,2.0,tertiary,12007.730616477835
+448,Hyde Park,3.0,primary,13064.945578882696
+449,Hyde Park,3.0,primary_link,0.0
+451,Hyde Park,3.0,secondary,32187.37706358937
+452,Hyde Park,3.0,secondary_link,25.534024577212726
+453,Hyde Park,3.0,tertiary,2439.7385080419426
+454,Hyde Park,3.0,unclassified,117.52112166549426
+455,Hyde Park,4.0,secondary,0.0
+456,Hyde Park,4.0,unclassified,2630.4244487269407
+463,Jamaica Plain,1.0,cycleway,17832.984777906466
+467,Jamaica Plain,1.0,primary,637.5092190062475
+469,Jamaica Plain,1.0,secondary,2015.7575073912503
+471,Jamaica Plain,1.0,tertiary,131.70738602505537
+472,Jamaica Plain,1.0,track,441.62099487665813
+473,Jamaica Plain,2.0,primary,965.1604242980873
+475,Jamaica Plain,2.0,secondary,5407.3472302608225
+476,Jamaica Plain,2.0,secondary_link,0.0
+478,Jamaica Plain,2.0,tertiary,20837.90206659121
+479,Jamaica Plain,2.0,trunk,0.0
+480,Jamaica Plain,2.0,unclassified,4511.205072088715
+481,Jamaica Plain,3.0,primary,9215.369764723117
+482,Jamaica Plain,3.0,primary_link,134.29367516187534
+484,Jamaica Plain,3.0,secondary,11459.130346749995
+485,Jamaica Plain,3.0,secondary_link,0.0
+486,Jamaica Plain,3.0,tertiary,2285.064545770259
+487,Jamaica Plain,3.0,trunk,9026.367280919341
+488,Jamaica Plain,4.0,primary,115.49205853301143
+489,Jamaica Plain,4.0,trunk,0.0
+490,Jamaica Plain,4.0,trunk_link,0.0
+491,Jamaica Plain,4.0,unclassified,488.12183319798436
+498,Leather District,2.0,primary,190.45699167237117
+501,Leather District,3.0,primary,315.7643092906048
+502,Leather District,3.0,secondary,409.0310647173103
+503,Leather District,4.0,primary,0.0
+508,Longwood,1.0,cycleway,3021.5285443007297
+511,Longwood,2.0,primary,0.0
+513,Longwood,2.0,secondary,1402.2599748283903
+515,Longwood,2.0,trunk,0.0
+516,Longwood,2.0,unclassified,3380.5855708512195
+517,Longwood,3.0,primary,915.6474100334647
+519,Longwood,3.0,secondary,2613.0086088517432
+520,Longwood,3.0,trunk,2355.1552746535926
+521,Longwood,3.0,unclassified,0.0
+522,Longwood,4.0,secondary,451.0921206567939
+523,Longwood,4.0,trunk,1922.3375126216565
+524,Longwood,4.0,trunk_link,0.0
+525,Longwood,4.0,unclassified,1064.7076466640283
+531,MIT,1.0,cycleway,14703.17275032517
+535,MIT,1.0,primary,673.6318411518218
+536,MIT,1.0,secondary,170.32978618792595
+538,MIT,2.0,primary,3633.343599206449
+540,MIT,2.0,secondary,3142.2106900075282
+542,MIT,2.0,tertiary,829.7980175606108
+543,MIT,2.0,trunk,0.0
+544,MIT,2.0,unclassified,1294.7844973515798
+545,MIT,3.0,primary,1033.9863631042997
+546,MIT,3.0,primary_link,0.0
+548,MIT,3.0,secondary,301.3074541563491
+549,MIT,3.0,tertiary,104.88826699816877
+550,MIT,3.0,trunk,935.0183914396214
+551,MIT,3.0,trunk_link,0.0
+552,MIT,3.0,unclassified,0.0
+553,MIT,4.0,trunk,4418.4301042534125
+554,MIT,4.0,trunk_link,0.0
+555,MIT,4.0,unclassified,1368.735819601236
+562,Mattapan,1.0,cycleway,11318.125465145671
+567,Mattapan,1.0,trunk,0.0
+569,Mattapan,2.0,secondary,2326.26233344588
+571,Mattapan,2.0,tertiary,4559.917100621208
+572,Mattapan,2.0,trunk,0.0
+573,Mattapan,3.0,primary,4211.485284532387
+575,Mattapan,3.0,secondary,15300.509074347785
+576,Mattapan,3.0,tertiary,0.0
+577,Mattapan,3.0,trunk,0.0
+578,Mattapan,4.0,secondary,3754.075916080921
+579,Mattapan,4.0,trunk,2714.526646520865
+580,Mattapan,4.0,trunk_link,644.3332641868578
+585,Mid-Cambridge,1.0,cycleway,2185.7335822635496
+588,Mid-Cambridge,1.0,primary,0.0
+590,Mid-Cambridge,1.0,secondary,1177.9909862630798
+592,Mid-Cambridge,1.0,tertiary,277.1147398302167
+593,Mid-Cambridge,2.0,primary,2684.5272091945944
+595,Mid-Cambridge,2.0,secondary,5583.948096674678
+596,Mid-Cambridge,2.0,secondary_link,0.0
+598,Mid-Cambridge,2.0,tertiary,2499.5488394726854
+599,Mid-Cambridge,3.0,primary,2062.8604693495886
+600,Mid-Cambridge,3.0,primary_link,0.0
+602,Mid-Cambridge,3.0,secondary,2048.177437155297
+603,Mid-Cambridge,3.0,secondary_link,0.0
+607,Mission Hill,1.0,cycleway,420.9509440181616
+613,Mission Hill,2.0,secondary,1537.4773059115646
+615,Mission Hill,2.0,tertiary,3218.2044795506736
+616,Mission Hill,3.0,primary,2440.6449223840864
+617,Mission Hill,3.0,primary_link,0.0
+619,Mission Hill,3.0,secondary,3500.960414166205
+620,Mission Hill,3.0,secondary_link,0.0
+621,Mission Hill,3.0,tertiary,1377.191972880988
+622,Mission Hill,3.0,tertiary_link,0.0
+623,Mission Hill,3.0,trunk,1409.4063890426166
+624,Mission Hill,3.0,trunk_link,0.0
+625,Mission Hill,4.0,trunk_link,0.0
+626,Mission Hill,4.0,unclassified,136.18436735594517
+631,Neighborhood Nine,1.0,cycleway,4735.268276435784
+634,Neighborhood Nine,1.0,primary,125.66216988281121
+637,Neighborhood Nine,1.0,tertiary,219.08391101275419
+638,Neighborhood Nine,2.0,primary,1271.4938735989504
+639,Neighborhood Nine,2.0,primary_link,0.0
+641,Neighborhood Nine,2.0,secondary,228.55513097645152
+643,Neighborhood Nine,2.0,tertiary,4307.250059809546
+644,Neighborhood Nine,3.0,primary,6560.529494761671
+645,Neighborhood Nine,3.0,primary_link,0.0
+647,Neighborhood Nine,3.0,secondary,138.11373143944877
+648,Neighborhood Nine,3.0,tertiary,1657.2769806854535
+649,Neighborhood Nine,3.0,trunk,0.0
+659,North Cambridge,1.0,cycleway,11835.261738283833
+661,North Cambridge,1.0,living_street,225.03469523178595
+663,North Cambridge,1.0,primary,0.0
+666,North Cambridge,1.0,unclassified,485.0912288883312
+667,North Cambridge,2.0,living_street,56.21270296274241
+668,North Cambridge,2.0,primary,2196.457230290018
+670,North Cambridge,2.0,secondary,1008.9639299545231
+672,North Cambridge,2.0,tertiary,1871.9518200692276
+673,North Cambridge,3.0,primary,2787.0176152855847
+674,North Cambridge,3.0,primary_link,19.959961505866296
+676,North Cambridge,3.0,secondary,0.0
+677,North Cambridge,3.0,tertiary,3343.6281485771733
+678,North Cambridge,3.0,trunk,0.0
+679,North Cambridge,3.0,unclassified,2222.16796942346
+680,North Cambridge,4.0,primary,99.13187344007108
+681,North Cambridge,4.0,trunk,2837.4902669065164
+682,North Cambridge,4.0,trunk_link,0.0
+683,North Cambridge,4.0,unclassified,2107.587462452162
+689,North End,1.0,cycleway,2262.637678049398
+695,North End,2.0,living_street,77.39449560759078
+696,North End,2.0,primary,0.0
+698,North End,2.0,secondary,1195.6740531907953
+700,North End,2.0,unclassified,125.50968577501513
+701,North End,3.0,living_street,0.0
+702,North End,3.0,primary,860.0527605815739
+703,North End,3.0,primary_link,0.0
+704,North End,3.0,secondary,3954.2985587408766
+705,North End,4.0,unclassified,696.9690159581373
+711,Riverside,1.0,cycleway,4697.03466164485
+715,Riverside,1.0,primary,0.0
+718,Riverside,2.0,primary,2060.3580372265515
+720,Riverside,2.0,secondary,2030.8040040018686
+722,Riverside,2.0,tertiary,968.5506256415158
+723,Riverside,2.0,unclassified,135.45311766940748
+724,Riverside,3.0,primary,4133.115231935762
+726,Riverside,3.0,tertiary,0.0
+727,Riverside,4.0,trunk,2662.312990335695
+733,Roslindale,1.0,cycleway,6786.22056508254
+737,Roslindale,1.0,primary,1530.900951942413
+739,Roslindale,1.0,secondary,0.0
+741,Roslindale,1.0,tertiary,0.0
+742,Roslindale,2.0,primary,6615.549304139904
+744,Roslindale,2.0,secondary,4482.965653289479
+746,Roslindale,2.0,tertiary,12648.45923169958
+747,Roslindale,2.0,trunk,0.0
+748,Roslindale,2.0,unclassified,110.89678947355694
+749,Roslindale,3.0,primary,9792.368775566667
+750,Roslindale,3.0,primary_link,346.56960770762134
+752,Roslindale,3.0,secondary,4767.989674479498
+753,Roslindale,3.0,secondary_link,48.940819158424844
+754,Roslindale,3.0,tertiary,4115.908248511066
+755,Roslindale,3.0,tertiary_link,0.0
+756,Roslindale,3.0,trunk,0.0
+757,Roslindale,4.0,primary,216.6715591095582
+758,Roslindale,4.0,secondary,0.0
+759,Roslindale,4.0,trunk,0.0
+760,Roslindale,4.0,unclassified,0.0
+767,Roxbury,1.0,cycleway,24082.470207619674
+771,Roxbury,1.0,primary,973.2013686589722
+773,Roxbury,1.0,secondary,295.5912029522912
+775,Roxbury,1.0,track,548.9140165462841
+776,Roxbury,2.0,primary,471.3677994207714
+778,Roxbury,2.0,secondary,3770.537271049815
+780,Roxbury,2.0,tertiary,12576.055075879089
+781,Roxbury,2.0,trunk,0.0
+782,Roxbury,2.0,unclassified,4088.1748136839965
+783,Roxbury,3.0,primary,19651.76333964259
+784,Roxbury,3.0,primary_link,0.0
+786,Roxbury,3.0,secondary,33377.16666797825
+787,Roxbury,3.0,tertiary,821.0754315732222
+788,Roxbury,3.0,trunk,0.0
+789,Roxbury,3.0,unclassified,229.8629918383615
+790,Roxbury,4.0,secondary,0.0
+791,Roxbury,4.0,trunk,0.0
+792,Roxbury,4.0,unclassified,547.6591344909896
+800,Seaport,1.0,cycleway,11393.916446580286
+804,Seaport,1.0,secondary,1718.3055268018618
+806,Seaport,2.0,living_street,90.88895281729543
+807,Seaport,2.0,primary,1260.0297235132666
+809,Seaport,2.0,secondary,848.0812478131459
+811,Seaport,2.0,tertiary,5647.68991576126
+812,Seaport,2.0,unclassified,22.42971198080866
+813,Seaport,3.0,primary,5114.820728080438
+814,Seaport,3.0,primary_link,0.0
+816,Seaport,3.0,secondary,6088.330860515374
+817,Seaport,3.0,tertiary,4362.722843647359
+818,Seaport,4.0,secondary,1556.250155498119
+819,Seaport,4.0,unclassified,3977.3716281382285
+826,South Boston,1.0,cycleway,18523.669002877108
+829,South Boston,1.0,primary,120.66262548281384
+832,South Boston,2.0,primary,4668.415827239678
+834,South Boston,2.0,secondary,1223.8320083867534
+836,South Boston,2.0,tertiary,2046.854813065619
+837,South Boston,2.0,unclassified,6109.770368857511
+838,South Boston,3.0,primary,18068.620412241384
+839,South Boston,3.0,primary_link,0.0
+841,South Boston,3.0,secondary,23726.093666849345
+842,South Boston,3.0,tertiary,2660.5625674443763
+843,South Boston,3.0,unclassified,0.0
+844,South Boston,4.0,primary,0.0
+845,South Boston,4.0,primary_link,0.0
+846,South Boston,4.0,unclassified,397.7141845407706
+853,South End,1.0,cycleway,4557.50055467319
+857,South End,1.0,primary,2016.8279453667196
+859,South End,1.0,secondary,660.5717334094558
+861,South End,2.0,primary,2719.8023625470055
+863,South End,2.0,secondary,1595.7671060246194
+865,South End,2.0,unclassified,581.9137696127781
+866,South End,3.0,primary,8686.119990022093
+867,South End,3.0,primary_link,0.0
+869,South End,3.0,secondary,10609.001581466484
+870,South End,4.0,primary,0.0
+871,South End,4.0,unclassified,150.72026054135054
+875,Strawberry Hill,1.0,cycleway,6388.470787065736
+879,Strawberry Hill,2.0,primary,411.35746368142463
+882,Strawberry Hill,2.0,tertiary,542.8140982497282
+883,Strawberry Hill,3.0,primary,504.9114654927641
+885,Strawberry Hill,3.0,tertiary,1782.438387579316
+888,The Port,1.0,cycleway,1241.1807928723954
+891,The Port,1.0,primary,935.5305469928239
+893,The Port,1.0,secondary,720.0930913797056
+895,The Port,2.0,primary,4429.397023584479
+897,The Port,2.0,secondary,2648.504928060751
+899,The Port,2.0,tertiary,1325.0512683133122
+900,The Port,3.0,primary,2180.96880598352
+901,The Port,3.0,secondary,2024.8570534193213
+902,The Port,4.0,unclassified,605.1148239367222
+905,Wellington-Harrington,1.0,cycleway,1117.0368540748552
+908,Wellington-Harrington,1.0,secondary,354.6890811584129
+909,Wellington-Harrington,2.0,primary,2860.9842798058526
+911,Wellington-Harrington,2.0,secondary,3419.8601024197806
+913,Wellington-Harrington,2.0,tertiary,692.074070965565
+914,Wellington-Harrington,3.0,primary,1587.9408650176995
+916,Wellington-Harrington,3.0,secondary,1511.6997359364893
+917,Wellington-Harrington,4.0,unclassified,129.59536514799453
+924,West Cambridge,1.0,cycleway,22367.73015920142
+928,West Cambridge,1.0,primary,993.3554447070817
+931,West Cambridge,1.0,track,128.1640053961342
+932,West Cambridge,2.0,living_street,0.0
+933,West Cambridge,2.0,primary,3063.0682461012348
+934,West Cambridge,2.0,primary_link,0.0
+936,West Cambridge,2.0,secondary,2245.0174036276103
+938,West Cambridge,2.0,tertiary,5856.948048020642
+939,West Cambridge,3.0,primary,9538.931565410521
+940,West Cambridge,3.0,primary_link,0.0
+942,West Cambridge,3.0,secondary,5047.560412307277
+943,West Cambridge,3.0,tertiary,2380.7908517930814
+944,West Cambridge,3.0,trunk,3527.110075325724
+945,West Cambridge,4.0,primary,0.0
+946,West Cambridge,4.0,secondary,209.98266167099084
+947,West Cambridge,4.0,trunk,4697.219432878397
+948,West Cambridge,4.0,trunk_link,0.0
+956,West End,1.0,cycleway,6118.7454363481265
+961,West End,1.0,unclassified,307.861270105149
+962,West End,2.0,primary,0.0
+965,West End,2.0,trunk,1555.0462891933525
+966,West End,2.0,trunk_link,0.0
+967,West End,2.0,unclassified,758.3609095542583
+968,West End,3.0,primary,3098.210454589353
+969,West End,3.0,primary_link,0.0
+971,West End,3.0,secondary,2453.515416375508
+972,West End,3.0,trunk,0.0
+973,West End,3.0,unclassified,0.0
+974,West End,4.0,trunk,0.0
+975,West End,4.0,trunk_link,0.0
+976,West End,4.0,unclassified,0.0
+982,West Roxbury,1.0,cycleway,18310.927079922727
+985,West Roxbury,1.0,primary,168.45632513781476
+987,West Roxbury,1.0,secondary,2305.8261648635516
+989,West Roxbury,1.0,tertiary,136.3700192218488
+990,West Roxbury,1.0,track,11117.461014785182
+991,West Roxbury,1.0,unclassified,98.71896693505327
+992,West Roxbury,2.0,primary,694.0080351118238
+994,West Roxbury,2.0,secondary,149.5343544152979
+996,West Roxbury,2.0,tertiary,17071.97739953149
+997,West Roxbury,2.0,trunk,0.0
+998,West Roxbury,3.0,primary,9604.813324550323
+999,West Roxbury,3.0,primary_link,0.0
+1001,West Roxbury,3.0,secondary,22048.83023737502
+1002,West Roxbury,3.0,tertiary,1533.020743943658
+1003,West Roxbury,3.0,trunk,0.0
+1004,West Roxbury,4.0,primary,164.64461966877332
+1006,West Roxbury,4.0,secondary,964.8376211520541
+1007,West Roxbury,4.0,trunk,0.0
+1008,West Roxbury,4.0,trunk_link,518.3510123799489
+1009,West Roxbury,4.0,unclassified,1329.3663723449074
 0,Back Bay,4.0,,0.0
 0,Baldwin,4.0,,0.0
 0,Bay Village,4.0,,0.0
