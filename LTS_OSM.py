@@ -13,6 +13,7 @@ of generation.
 import sys
 import json
 import time
+import random
 # import yaml
 import os
 from pathlib import Path
@@ -49,7 +50,12 @@ dataFolder = 'data'
 queryFolder = 'query'
 elements = ['ways', 'nodes', 'relations']
 
-overpass_url = "https://overpass-api.de/api/interpreter"
+PUBLIC_OVERPASS_ENDPOINTS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+]
 
 OVERWRITE = False
 
@@ -117,17 +123,36 @@ def download_osm(region):
             response_code = None
             while response_code != 200:
                 time.sleep(5)
-                response = requests.get(overpass_url,
-                                        headers=useragent,
-                                        params={'data': overpass_query},
-                                        timeout=60*5)
-                response_code = response.status_code
+                overpass_url = random.choice(PUBLIC_OVERPASS_ENDPOINTS)
+                print(f'Contacting {overpass_url}...')
                 try:
-                    data = response.json()
+                    response = requests.get(overpass_url,
+                                            headers=useragent,
+                                            params={'data': overpass_query},
+                                            timeout=60*1)
+                    response_code = response.status_code
+                    # print(f'\tRecieved response of {response_code} from server')
                 except Exception as e:
-                    print("Failed to decode JSON from overpass: ", file=sys.stderr)
-                    print(response, file=sys.stderr)
-                    print(response.text, file=sys.stderr)
+                    print(f'\tFailed in contacting the server: {e}')
+                    response_code = '[failed to get response]'
+
+                if response_code == 502:
+                    print(f'\tRecieved response of {response_code} from server')
+                elif response_code == 504:
+                    print(f'\tRecieved response of {response_code} from server')
+                else:
+                    print(f'\tRecieved response of {response_code} from server, trying to read data...')
+                    try:
+                        if 'response' in locals():
+                            data = response.json()
+                        else:
+                            response_code = 'Nothing to decode'
+                            print(f'\t...{response_code}')                            
+                    except Exception as e:
+                        print("Failed to decode JSON from overpass: ", file=sys.stderr)
+                        print(response, file=sys.stderr)
+                        print(response.text, file=sys.stderr)
+                        response_code = 'Failed to decode'
 
             print(f'\tDownloaded OSM {element} for {region}')
 
@@ -210,15 +235,22 @@ def download_data(region):
     else:
         OVERWRITE = True
         print(f"Downloading {region} data (this may take some time)...")
-        G = ox.graph_from_place(
-            f"{region}, Massachusetts",
-            retain_all=True,
-            truncate_by_edge=True,
-            simplify=False,
-            custom_filter=osmfilter,
-        )
-        print(f"Saving {region} graph")
-        ox.save_graphml(G, filepath)
+        downloading = True
+        while downloading:
+            try:
+                G = ox.graph_from_place(
+                    f"{region}, Massachusetts",
+                    retain_all=True,
+                    truncate_by_edge=True,
+                    simplify=False,
+                    custom_filter=osmfilter,
+                )
+                print(f"Saving {region} graph")
+                ox.save_graphml(G, filepath)
+                downloading = False
+            except Exception as e:
+                print(f'...Failed to download {region}: \n{e}')
+                time.sleep(5)
 
         # plot downloaded graph - this is slow for a large area
         # fig, ax = ox.plot_graph(G, node_size=0, edge_color="w", edge_linewidth=0.2)
