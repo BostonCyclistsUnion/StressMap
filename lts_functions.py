@@ -142,10 +142,10 @@ def convert_feet_with_quotes(series):
 
     feetinch = series[quoteValues].str.strip('"').str.split('\'', expand=True)
     if feetinch.shape[0] > 0:
-        feetinch[0] = feetinch[0].astype(int)
+        feetinch[0] = feetinch[0].astype(float)
         feetinch.loc[feetinch[1] == '', 1] = '0'
-        feetinch[1] = feetinch[1].astype(int)
-        feetinch = feetinch.apply(lambda x: np.array(x, dtype = 'int'))
+        feetinch[1] = feetinch[1].astype(float)
+        feetinch = feetinch.apply(lambda x: np.array(x, dtype = 'float'))
     # if feetinch.shape[0] > 0:
         feet = feetinch[0] + feetinch[1] / 12
         series[quoteValues] = feet.astype(str)

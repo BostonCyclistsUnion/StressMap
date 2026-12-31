@@ -12,32 +12,25 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-# import shapely.geometry
-# import contextily as cx
+import stats_regions
 
-# from matplotlib import pyplot as plt
-# from matplotlib.lines import Line2D
-# import plotly.express as px
-# import lonboard
-# from lonboard.colormap import apply_categorical_cmap
-
-dataFolder = 'data'
-queryFolder = 'query'
-plotFolder = 'plots'
+FOLDER_DATA = 'data'
+FOLDER_QUERY = 'query'
+FOLDER_PLOT = 'plots'
 
 # create a list of the values we want to assign for each condition
-ltsColors = ['grey', 'green', 'deepskyblue', 'orange', 'red']
+LTS_COLORS = ['grey', 'green', 'deepskyblue', 'orange', 'red']
 
 
 def load_data(region):
     if type(region) is list:
         df = pd.DataFrame()
         for r in region:
-            dfr = pd.read_csv(f'{dataFolder}/{r}_4_all_lts.csv', low_memory=False)
+            dfr = pd.read_csv(f'{FOLDER_DATA}/{r}_4_all_lts.csv', low_memory=False)
             df = pd.concat([df, dfr])
             print(f'{dfr.shape=} | {df.shape=} | {r}')
     else:
-        df = pd.read_csv(f'{dataFolder}/{region}_4_all_lts.csv', low_memory=False)
+        df = pd.read_csv(f'{FOLDER_DATA}/{region}_4_all_lts.csv', low_memory=False)
 
     # convert to a geodataframe for plotting
     geodf = gpd.GeoDataFrame(
@@ -45,7 +38,7 @@ def load_data(region):
         geometry=gpd.GeoSeries.from_wkt(df["geometry"]),
         crs='wgs84') # projection from graph
 
-    # gdf_nodes = pd.read_csv(f"{dataFolder}/{region}_6_gdf_nodes.csv", index_col=0)
+    # gdf_nodes = pd.read_csv(f"{FOLDER_DATA}/{region}_6_gdf_nodes.csv", index_col=0)
 
     # define lts colours for plotting
     conditions = [
@@ -57,7 +50,7 @@ def load_data(region):
         ]
 
     # create a new column and use np.select to assign values to it using our lists as arguments
-    geodf['color'] = np.select(conditions, ltsColors, default='grey')
+    geodf['color'] = np.select(conditions, LTS_COLORS, default='grey')
 
     return geodf#, gdf_nodes
 
@@ -93,20 +86,23 @@ def plot_lts_geojson(region, all_lts):
     geo_json = lts[fields_general + fields_dirs].to_json()
 
     # Save GeoJson
-    json_plot_file = f'{plotFolder}/{region}_LTS.json'
+    json_plot_file = f'{FOLDER_PLOT}/{region}_LTS.json'
     with open(json_plot_file, 'w') as f:
         f.write(geo_json + '\n')
 
-    shutil.copy(json_plot_file, f'{plotFolder}/LTS.json')
+    shutil.copy(json_plot_file, f'{FOLDER_PLOT}/LTS.json')
 
 def main(region, format="json"):
-    Path(plotFolder).mkdir(exist_ok=True)
+    Path(FOLDER_PLOT).mkdir(exist_ok=True)
 
     all_lts = load_data(region)
 
     # plot_lts_static(region, all_lts)
     if format == "json":
         plot_lts_geojson(region, all_lts)
+
+    _, regions, regionsStats, regionsGrades, mdate = stats_regions.process_data(region)
+    stats_regions.plot_all(regions, regionsStats, regionsGrades, mdate)
 
 
 if __name__ == '__main__':
